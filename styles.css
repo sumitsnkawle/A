@@ -25,6 +25,7 @@ summary{display:list-item}
 .\!h-9{height:2.25rem !important}
 .\!mt-3{margin-top:0.75rem !important}
 .\!px-4{padding-inline:1rem !important}
+.\!px-5{padding-inline:1.25rem !important}
 .\!py-2{padding-block:0.5rem !important}
 .\!text-sm{font-size:0.875rem !important;line-height:1.25rem !important}
 .\!w-9{width:2.25rem !important}
@@ -228,6 +229,7 @@ summary{display:list-item}
 .mb-4{margin-bottom:1rem}
 .mb-5{margin-bottom:1.25rem}
 .mb-7{margin-bottom:1.75rem}
+.mb-8{margin-bottom:2rem}
 .min-h-\[100vh\]{min-height:100vh}
 .min-h-\[2\.75rem\]{min-height:2.75rem}
 .min-h-\[240px\]{min-height:240px}
@@ -481,16 +483,20 @@ summary{display:list-item}
 @media (min-width:64rem){.lg\:col-span-6{grid-column:span 6 / span 6}}
 @media (min-width:64rem){.lg\:col-span-7{grid-column:span 7 / span 7}}
 @media (min-width:64rem){.lg\:col-span-8{grid-column:span 8 / span 8}}
+@media (min-width:64rem){.lg\:flex-1{flex:1 1 0%}}
+@media (min-width:64rem){.lg\:flex-row{flex-direction:row}}
 @media (min-width:64rem){.lg\:gap-10{gap:2.5rem}}
 @media (min-width:64rem){.lg\:gap-12{gap:3rem}}
 @media (min-width:64rem){.lg\:gap-14{gap:3.5rem}}
 @media (min-width:64rem){.lg\:gap-16{gap:4rem}}
+@media (min-width:64rem){.lg\:gap-8{gap:2rem}}
 @media (min-width:64rem){.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}
 @media (min-width:64rem){.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:64rem){.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:64rem){.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:64rem){.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (min-width:64rem){.lg\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (min-width:64rem){.lg\:items-center{align-items:center}}
 @media (min-width:64rem){.lg\:mt-16{margin-top:4rem}}
 @media (min-width:64rem){.lg\:p-8{padding:2rem}}
 @media (min-width:64rem){.lg\:pb-20{padding-bottom:5rem}}
