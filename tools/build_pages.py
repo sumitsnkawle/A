@@ -106,7 +106,7 @@ def t(dicts, lang, key):
 def faq_items(dicts, lang):
     """The FAQ page's questions: general claims questions (gq), then product questions (q)."""
     items = []
-    for prefix, count in (("g", 10), ("", 12)):
+    for prefix, count in (("g", 10), ("", 18)):
         for n in range(1, count + 1):
             q, a = f"faq.{prefix}q{n}", f"faq.{prefix}a{n}"
             if q in dicts["en"]:
