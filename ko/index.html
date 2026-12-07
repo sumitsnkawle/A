@@ -219,6 +219,7 @@
   /* Product mock windows (dark UI screenshots) */
   .mock{background:#0d1a2d; border:1px solid rgba(255,255,255,.08); border-radius:14px; overflow:hidden; box-shadow:0 30px 60px -30px rgba(2,8,23,.55);}
   .mock-bar{display:flex; align-items:center; gap:.4rem; padding:.65rem 1rem; border-bottom:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.02);}
+  .hero-video{display:block; width:100%; height:auto; aspect-ratio:16/9; background:#0d1a2d;}
   .mock-bar i{width:.55rem; height:.55rem; border-radius:999px; background:rgba(255,255,255,.18); display:inline-block;}
   .mock-tile{background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:10px;}
 
@@ -393,63 +394,11 @@
       </div>
     </div>
 
-    <!-- Hero visual: product window -->
+    <!-- Hero visual: product demo video -->
     <div class="lg:col-span-6">
-      <div class="mock ltr-diagram">
+      <div class="mock">
         <div class="mock-bar"><i></i><i></i><i></i><span class="ml-3 text-[11px] text-slate-400">Axion Regulus</span></div>
-        <div class="p-5 sm:p-7">
-          <div class="flex justify-between text-[10px] text-slate-400 kicker mb-5">
-            <span data-i18n="hero.regulations">규제</span><span data-i18n="hero.confidence">비즈니스 신뢰도</span>
-          </div>
-          <div class="grid grid-cols-[auto_1fr] sm:grid-cols-[1fr_auto_1fr] gap-4 sm:gap-5 items-center">
-            <div class="hidden sm:block space-y-2.5 min-w-0">
-              <div class="mock-tile px-3 py-2.5 flex items-center gap-2 text-[11px] text-slate-200 flow-chip" style="animation-delay:0s">
-                <svg width="14" height="14" fill="none" viewBox="0 0 24 24" class="shrink-0"><path stroke="#5aa2ff" stroke-width="1.6" d="M6 3h9l3 3v15H6z"/><path stroke="#5aa2ff" stroke-width="1.6" d="M9 12h6M9 16h6"/></svg>
-                <span class="truncate">Claims_Regulation.pdf</span>
-              </div>
-              <div class="mock-tile px-3 py-2.5 flex items-center gap-2 text-[11px] text-slate-200 flow-chip" style="animation-delay:1s">
-                <svg width="14" height="14" fill="none" viewBox="0 0 24 24" class="shrink-0"><path stroke="#5aa2ff" stroke-width="1.6" d="M6 3h9l3 3v15H6z"/><path stroke="#5aa2ff" stroke-width="1.6" d="M9 12h6M9 16h6"/></svg>
-                <span class="truncate" data-i18n="hero.doc2">화장품 가이드라인</span>
-              </div>
-              <div class="mock-tile px-3 py-2.5 flex items-center gap-2 text-[11px] text-slate-200 flow-chip" style="animation-delay:2s">
-                <svg width="14" height="14" fill="none" viewBox="0 0 24 24" class="shrink-0"><path stroke="#5aa2ff" stroke-width="1.6" d="M6 3h9l3 3v15H6z"/><path stroke="#5aa2ff" stroke-width="1.6" d="M9 12h6M9 16h6"/></svg>
-                <span class="truncate" data-i18n="hero.doc3">건강기능식품 규칙</span>
-              </div>
-            </div>
-
-            <div class="flex flex-col items-center justify-center">
-              <div class="relative w-20 h-20 sm:w-24 sm:h-24">
-                <div class="absolute inset-0 rounded-full bg-[#1764d1]/40 blur-2xl pulse-glow"></div>
-                <svg viewBox="0 0 100 100" class="relative w-full h-full">
-                  <circle cx="50" cy="50" r="46" fill="none" stroke="#5aa2ff" stroke-width="1" opacity="0.35"/>
-                  <circle cx="50" cy="50" r="34" fill="none" stroke="#5aa2ff" stroke-width="1.2" class="flow-line"/>
-                  <circle cx="50" cy="50" r="15" fill="#1764d1"/>
-                  <path d="M44 50l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <div class="text-[10px] kicker text-[#9cc5ff] mt-2 text-center leading-snug"><span data-i18n="hero.aiEngine1">AI 분석</span><br/><span data-i18n="hero.aiEngine2">엔진</span></div>
-            </div>
-
-            <div class="space-y-2.5 min-w-0">
-              <div class="mock-tile px-3 py-2.5 flex items-center justify-between gap-2 text-[11px] text-slate-300 flow-chip" style="animation-delay:0.4s">
-                <span class="truncate" data-i18n="hero.scoreLabel">컴플라이언스 점수</span><span class="text-emerald-400 font-semibold">95%</span>
-              </div>
-              <div class="mock-tile px-3 py-2.5 flex items-center justify-between gap-2 text-[11px] text-slate-300 flow-chip" style="animation-delay:1.1s">
-                <span class="truncate" data-i18n="hero.riskLabel">감지된 위험</span><span class="text-amber-300 font-semibold">02</span>
-              </div>
-              <div class="mock-tile px-3 py-2.5 flex items-center justify-between gap-2 text-[11px] text-slate-300 flow-chip" style="animation-delay:1.8s">
-                <span class="truncate" data-i18n="hero.rulesLabel">평가된 규칙</span><span class="text-[#9cc5ff] font-semibold">124</span>
-              </div>
-              <div class="mock-tile px-3 py-2.5 flex items-center justify-between gap-2 text-[11px] text-slate-300 flow-chip" style="animation-delay:2.5s">
-                <span class="truncate" data-i18n="hero.confLabel">AI 신뢰도</span><span class="text-white font-semibold">94%</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-center gap-4 text-[10px] kicker text-slate-500">
-            <span class="text-[#9cc5ff]" data-i18n="hero.rules">규칙</span><span>→</span><span class="text-[#9cc5ff]" data-i18n="hero.validation">검증</span><span>→</span><span class="text-emerald-400" data-i18n="hero.confidenceShort">신뢰도</span>
-          </div>
-        </div>
+        <video class="hero-video" src="/hero-demo.mp4" poster="/hero-demo.jpg" autoplay muted loop playsinline controls preload="metadata" width="1280" height="720" aria-label="Axion Regulus demo: a cosmetics team checks the claims on a new product's packaging and ads before launch"></video>
       </div>
     </div>
   </div>
@@ -656,6 +605,12 @@
 </div>
 
 <script>
+// Hero demo video: no autoplay for visitors who ask for reduced motion
+(function(){
+  const v = document.querySelector('.hero-video');
+  if (v && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+})();
+
 // Product tour tabs
 (function () {
   const tabs = [...document.querySelectorAll('.tour-tab')];

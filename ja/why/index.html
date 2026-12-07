@@ -191,6 +191,7 @@
   /* Product mock windows (dark UI screenshots) */
   .mock{background:#0d1a2d; border:1px solid rgba(255,255,255,.08); border-radius:14px; overflow:hidden; box-shadow:0 30px 60px -30px rgba(2,8,23,.55);}
   .mock-bar{display:flex; align-items:center; gap:.4rem; padding:.65rem 1rem; border-bottom:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.02);}
+  .hero-video{display:block; width:100%; height:auto; aspect-ratio:16/9; background:#0d1a2d;}
   .mock-bar i{width:.55rem; height:.55rem; border-radius:999px; background:rgba(255,255,255,.18); display:inline-block;}
   .mock-tile{background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:10px;}
 
@@ -689,6 +690,12 @@
 </div>
 
 <script>
+// Hero demo video: no autoplay for visitors who ask for reduced motion
+(function(){
+  const v = document.querySelector('.hero-video');
+  if (v && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+})();
+
 // Product tour tabs
 (function () {
   const tabs = [...document.querySelectorAll('.tour-tab')];
