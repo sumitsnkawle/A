@@ -1,0 +1,198 @@
+<!-- Content of the "Pricing" page (its <main>). tools/build_pages.py wraps it in the site header, footer and scripts.
+     Prices are in AED excluding VAT (USD at about AED 3.6725). Enterprise deliberately shows no price: it is quoted by the team. -->
+<!-- Page header -->
+<section class="dark relative overflow-hidden pt-28 pb-14 lg:pt-36 lg:pb-20">
+  <div class="absolute inset-0 bg-grid-dark pointer-events-none [mask-image:radial-gradient(80%_70%_at_50%_0%,#000_40%,transparent_100%)]"></div>
+  <div class="absolute -top-48 right-[-10%] w-[620px] h-[620px] rounded-full bg-[#1764d1]/25 blur-[140px] pointer-events-none"></div>
+  <div class="absolute -bottom-64 -left-40 w-[520px] h-[520px] rounded-full bg-[#14b8a6]/15 blur-[140px] pointer-events-none"></div>
+  <div class="relative wrap">
+    <p class="eyebrow mb-5" data-i18n="price.kicker">PRICING</p>
+    <h1 class="font-display text-[2.3rem] sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] text-white tracking-tight max-w-4xl" data-i18n="price.title">Plans for every stage of your compliance work</h1>
+    <p class="mt-6 text-lg text-[#a9b8cc] leading-relaxed max-w-3xl" data-i18n="price.desc">Every plan includes the full compliance workflow. Choose the scan allowance and team size you need, then pay monthly or save with annual billing.</p>
+  </div>
+</section>
+
+<!-- Plans -->
+<section id="pricing" class="section-pad bg-soft border-b border-[var(--line)]">
+  <div class="wrap">
+    <p class="text-center text-sm font-semibold text-[var(--brand)]" data-i18n="price.save2">Pay annually and get 2 months free</p>
+    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+      <div class="card relative p-6 sm:p-7 flex flex-col fade-up" data-fade>
+        <h3 class="font-display text-xl font-bold text-[var(--ink)]" data-i18n="price.starterN">Starter</h3>
+        <p class="mt-1.5 text-sm text-[var(--body)] leading-relaxed min-h-[2.75rem]" data-i18n="price.starterD">For small brands and teams getting started.</p>
+        <div class="mt-5 pb-5 border-b border-[var(--line)] min-h-[6.5rem]">
+          <div class="flex items-baseline gap-1.5"><span class="font-display text-3xl font-extrabold text-[var(--ink)]">AED 1,699</span><span class="text-sm text-[var(--muted)]" data-i18n="price.perMonth">/ month</span></div>
+          <div class="text-xs text-[var(--muted)] mt-1">≈ USD 463</div>
+          <div class="text-xs text-[var(--body)] mt-2"><span data-i18n="price.annualLabel">Annual billing</span>: <span class="font-semibold text-[var(--ink)]">AED 16,990</span></div>
+        </div>
+        <ul class="mt-5 space-y-3 text-sm text-[var(--ink)]">
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.scans100">100 scans per month</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.u3">3 users</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.ws1">1 workspace</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.allCore">Full compliance workflow</span></li>
+        </ul>
+        <div class="mt-auto pt-8"><a href="contact/" class="btn btn-secondary w-full !px-4 !text-sm" data-i18n="price.cta">Get started</a></div>
+      </div>
+      <div class="card border-2 border-[var(--brand)]! shadow-[0_30px_60px_-35px_rgba(23,100,209,.55)] relative p-6 sm:p-7 flex flex-col fade-up" data-fade>
+        <span class="absolute -top-3 start-6 text-[11px] font-semibold kicker uppercase px-3 py-1 rounded-full bg-[var(--brand)] text-white" data-i18n="price.popular">Most popular</span>
+        <h3 class="font-display text-xl font-bold text-[var(--ink)]" data-i18n="price.plusN">Plus</h3>
+        <p class="mt-1.5 text-sm text-[var(--body)] leading-relaxed min-h-[2.75rem]" data-i18n="price.plusD">For growing businesses with a steady flow of claims.</p>
+        <div class="mt-5 pb-5 border-b border-[var(--line)] min-h-[6.5rem]">
+          <div class="flex items-baseline gap-1.5"><span class="font-display text-3xl font-extrabold text-[var(--ink)]">AED 2,999</span><span class="text-sm text-[var(--muted)]" data-i18n="price.perMonth">/ month</span></div>
+          <div class="text-xs text-[var(--muted)] mt-1">≈ USD 817</div>
+          <div class="text-xs text-[var(--body)] mt-2"><span data-i18n="price.annualLabel">Annual billing</span>: <span class="font-semibold text-[var(--ink)]">AED 29,990</span></div>
+        </div>
+        <ul class="mt-5 space-y-3 text-sm text-[var(--ink)]">
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.scans200">200 scans per month</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.u6">6 users</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.ws1">1 workspace</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.allCore">Full compliance workflow</span></li>
+        </ul>
+        <div class="mt-auto pt-8"><a href="contact/" class="btn btn-primary w-full !px-4 !text-sm" data-i18n="price.cta">Get started</a></div>
+      </div>
+      <div class="card relative p-6 sm:p-7 flex flex-col fade-up" data-fade>
+        <h3 class="font-display text-xl font-bold text-[var(--ink)]" data-i18n="price.proN">Pro</h3>
+        <p class="mt-1.5 text-sm text-[var(--body)] leading-relaxed min-h-[2.75rem]" data-i18n="price.proD">For high-volume teams across several product lines.</p>
+        <div class="mt-5 pb-5 border-b border-[var(--line)] min-h-[6.5rem]">
+          <div class="flex items-baseline gap-1.5"><span class="font-display text-3xl font-extrabold text-[var(--ink)]">AED 6,499</span><span class="text-sm text-[var(--muted)]" data-i18n="price.perMonth">/ month</span></div>
+          <div class="text-xs text-[var(--muted)] mt-1">≈ USD 1,770</div>
+          <div class="text-xs text-[var(--body)] mt-2"><span data-i18n="price.annualLabel">Annual billing</span>: <span class="font-semibold text-[var(--ink)]">AED 64,990</span></div>
+        </div>
+        <ul class="mt-5 space-y-3 text-sm text-[var(--ink)]">
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.scans500">500 scans per month</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.u10">10 users</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.ws1">1 workspace</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.allCore">Full compliance workflow</span></li>
+        </ul>
+        <div class="mt-auto pt-8"><a href="contact/" class="btn btn-secondary w-full !px-4 !text-sm" data-i18n="price.cta">Get started</a></div>
+      </div>
+      <div class="rounded-2xl bg-[var(--navy-900)] relative p-6 sm:p-7 flex flex-col fade-up" data-fade>
+        <h3 class="font-display text-xl font-bold text-white" data-i18n="price.entN">Enterprise</h3>
+        <p class="mt-1.5 text-sm text-[#a9b8cc] leading-relaxed min-h-[2.75rem]" data-i18n="price.entD">For groups that need their own installation, integrations or a custom setup.</p>
+        <div class="mt-5 pb-5 border-b border-white/10 min-h-[6.5rem]">
+          <div class="font-display text-3xl font-extrabold text-white" data-i18n="price.entPrice">Let's talk</div>
+          <div class="text-xs text-[#a9b8cc] mt-2" data-i18n="price.entNote">Pricing agreed with our team</div>
+        </div>
+        <ul class="mt-5 space-y-3 text-sm text-white">
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[#5aa2ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.entF1">Standalone or private-cloud installation</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[#5aa2ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.entF2">Multiple workspaces and business units</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[#5aa2ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.entF3">Custom configuration and integrations</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[#5aa2ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.entF4">Implementation, onboarding and training</span></li>
+        </ul>
+        <div class="mt-auto pt-8"><a href="contact/" class="btn btn-white w-full !px-4 !text-sm" data-i18n="price.ctaSales">Contact sales</a></div>
+      </div>
+    </div>
+    <p class="mt-6 text-center text-xs text-[var(--muted)]" data-i18n="price.note">Prices in UAE dirhams (AED), excluding 5% VAT. USD amounts are approximate.</p>
+  </div>
+</section>
+
+<!-- Included in every plan, and what a scan is -->
+<section class="section-pad">
+  <div class="wrap grid lg:grid-cols-12 gap-10 lg:gap-16">
+    <div class="lg:col-span-7 fade-up" data-fade>
+      <p class="eyebrow mb-4" data-i18n="price.incKicker">INCLUDED IN EVERY PLAN</p>
+      <h2 class="h2" data-i18n="price.incTitle">The full compliance workflow, on every plan</h2>
+      <ul class="mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-4 text-[var(--ink)]">
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.inc1">Regulatory rule selection</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.inc2">Automated claim validation</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.inc3">Findings with source references</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.inc4">Risk scoring</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.inc5">Review and approval workflow</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.inc6">Audit-ready reports</span></li>
+      </ul>
+    </div>
+    <div class="lg:col-span-5 card p-7 sm:p-8 fade-up" data-fade>
+      <h3 class="font-display text-xl font-bold text-[var(--ink)]" data-i18n="price.scanT">What counts as a scan?</h3>
+      <p class="mt-3 text-[var(--body)] leading-relaxed" data-i18n="price.scanD">One scan is one complete compliance check of a piece of content, such as a label, product page or advert, against the rules you select. Uploading a file on its own doesn't use a scan.</p>
+      <p class="mt-3 text-[var(--body)] leading-relaxed" data-i18n="price.rollD">Scan allowances renew every month, on monthly and annual plans. Unused scans don't carry over.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Add-ons -->
+<section class="section-pad bg-soft border-y border-[var(--line)]">
+  <div class="wrap grid lg:grid-cols-12 gap-10 lg:gap-16">
+    <div class="lg:col-span-4 fade-up" data-fade>
+      <p class="eyebrow mb-4" data-i18n="price.addKicker">ADD-ONS</p>
+      <h2 class="h2" data-i18n="price.addTitle">Need more? Add it when you need it</h2>
+    </div>
+    <div class="lg:col-span-8 fade-up" data-fade>
+      <div class="card divide-y divide-[var(--line)]">
+        <div class="flex items-center justify-between gap-4 px-6 py-4"><span class="text-[var(--ink)]" data-i18n="price.add1">25 extra scans</span><span class="font-semibold text-[var(--ink)] text-end whitespace-nowrap">AED 625</span></div>
+        <div class="flex items-center justify-between gap-4 px-6 py-4"><span class="text-[var(--ink)]" data-i18n="price.add2">50 extra scans</span><span class="font-semibold text-[var(--ink)] text-end whitespace-nowrap">AED 1,200</span></div>
+        <div class="flex items-center justify-between gap-4 px-6 py-4"><span class="text-[var(--ink)]" data-i18n="price.add3">100 extra scans</span><span class="font-semibold text-[var(--ink)] text-end whitespace-nowrap">AED 2,200</span></div>
+        <div class="flex items-center justify-between gap-4 px-6 py-4"><span class="text-[var(--ink)]" data-i18n="price.add4">Extra workspace</span><span class="font-semibold text-[var(--ink)] text-end whitespace-nowrap"><span data-i18n="price.from">from</span> AED 499 <span class="font-normal text-sm text-[var(--muted)]" data-i18n="price.perMonth">/ month</span></span></div>
+        <div class="flex items-center justify-between gap-4 px-6 py-4"><span class="text-[var(--ink)]" data-i18n="price.add5">Custom onboarding and configuration</span><span class="font-semibold text-[var(--ink)] text-end whitespace-nowrap">AED 2,500–5,000</span></div>
+        <div class="flex items-center justify-between gap-4 px-6 py-4"><span class="text-[var(--ink)]" data-i18n="price.add6">New version of a document</span><span class="font-semibold text-[var(--ink)] text-end whitespace-nowrap">AED 15 <span class="font-normal text-sm text-[var(--muted)]" data-i18n="price.plusScan">+ 1 scan</span></span></div>
+      </div>
+      <p class="mt-4 text-sm text-[var(--body)] leading-relaxed" data-i18n="price.verNote">A new version is a genuinely revised document. Re-checks of the same version, verification scans and retries have no version charge.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Pilot -->
+<section class="section-pad">
+  <div class="wrap">
+    <div class="rounded-2xl bg-[var(--navy-900)] p-7 sm:p-10 grid lg:grid-cols-12 gap-6 lg:gap-10 items-center fade-up" data-fade>
+      <div class="lg:col-span-8">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="price.pilotT">Try it on your own content first</h2>
+        <p class="mt-3 text-[#a9b8cc] leading-relaxed" data-i18n="price.pilotD">Run a one-week pilot with a set number of scans on your own labels, product pages and ads, then choose the plan that fits.</p>
+        <p class="mt-3 text-sm text-[#9cc5ff]" data-i18n="price.founding">Joining as one of our first customers? Ask about our founding-customer offer.</p>
+      </div>
+      <div class="lg:col-span-4 lg:text-end"><a href="contact/" class="btn btn-white" data-i18n="price.pilotCta">Request a pilot</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing questions -->
+<section class="section-pad pt-0!">
+  <div class="wrap grid lg:grid-cols-12 gap-10 lg:gap-16">
+    <div class="lg:col-span-4 fade-up" data-fade>
+      <div class="lg:sticky lg:top-28"><h2 class="h2" data-i18n="price.faqTitle">Pricing questions</h2></div>
+    </div>
+    <div class="lg:col-span-8 divide-y divide-[var(--line)] border-y border-[var(--line)] fade-up" data-fade>
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-[var(--ink)] sm:text-lg">
+          <h3 class="font-semibold" data-i18n="price.fq1">Is VAT included?</h3>
+          <span class="shrink-0 w-8 h-8 rounded-full border border-[var(--line)] flex items-center justify-center text-[var(--brand)] text-lg leading-none transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="mt-3 text-[var(--body)] leading-relaxed" data-i18n="price.fa1">No. Prices exclude VAT, and 5% UAE VAT is added to your invoice.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-[var(--ink)] sm:text-lg">
+          <h3 class="font-semibold" data-i18n="price.fq2">Can I pay monthly?</h3>
+          <span class="shrink-0 w-8 h-8 rounded-full border border-[var(--line)] flex items-center justify-center text-[var(--brand)] text-lg leading-none transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="mt-3 text-[var(--body)] leading-relaxed" data-i18n="price.fa2">Yes. Every plan can be billed monthly. Annual billing gives you two months free, and you keep your full monthly scan allowance for all 12 months.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-[var(--ink)] sm:text-lg">
+          <h3 class="font-semibold" data-i18n="price.fq3">What happens if I run out of scans?</h3>
+          <span class="shrink-0 w-8 h-8 rounded-full border border-[var(--line)] flex items-center justify-center text-[var(--brand)] text-lg leading-none transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="mt-3 text-[var(--body)] leading-relaxed" data-i18n="price.fa3">Add a pack of 25, 50 or 100 scans at any time, or move up to a larger plan.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-[var(--ink)] sm:text-lg">
+          <h3 class="font-semibold" data-i18n="price.fq4">How is Enterprise priced?</h3>
+          <span class="shrink-0 w-8 h-8 rounded-full border border-[var(--line)] flex items-center justify-center text-[var(--brand)] text-lg leading-none transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="mt-3 text-[var(--body)] leading-relaxed" data-i18n="price.fa4">Enterprise is quoted after a conversation with our team about your installation, workspaces and integrations.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Call to action -->
+<section class="py-16 lg:py-20">
+  <div class="wrap">
+    <div class="relative overflow-hidden rounded-3xl bg-[var(--brand)] px-6 py-12 sm:px-12 text-center fade-up" data-fade>
+      <div class="absolute inset-0 bg-grid-dark opacity-60 pointer-events-none"></div>
+      <div class="relative max-w-3xl mx-auto">
+        <h2 class="font-display text-3xl lg:text-[2.4rem] font-bold text-white tracking-tight leading-tight" data-i18n="cta.title">Bring Your Compliance Challenge.</h2>
+        <p class="mt-5 text-[#dbe8fb] text-lg leading-relaxed" data-i18n="cta.desc">Bring a label, product page or ad, and the regulation it needs to meet.</p>
+        <div class="mt-8"><a href="contact/" class="btn btn-white" data-i18n="nav.demo">Request a Demo</a></div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -68,6 +68,7 @@ PAGES = {
     "features/": ("features.html", "feat.title", "page.featuresDesc", "nav.features"),
     "why/": ("why.html", "why.metaTitle", "why.metaDesc", "nav.why"),
     "industries/": ("industries.html", "ind.focusTitle", "check.desc", "nav.industries"),
+    "pricing/": ("pricing.html", "price.metaTitle", "price.metaDesc", "nav.pricing"),
     "partners/": ("partners.html", "page.partnersTitle", "page.partnersDesc", "hero.cta3"),
     "about/": ("about.html", "about.title", "about.desc", "nav.about"),
     "founder/": ("founder.html", ("about.founderName", "founder.title"), "founder.metaDesc", "nav.founder"),
