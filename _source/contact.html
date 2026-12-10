@@ -31,8 +31,16 @@
       <form id="contactForm" class="card p-6 sm:p-8 grid sm:grid-cols-2 gap-4 shadow-[0_30px_60px_-40px_rgba(11,29,54,.4)] fade-up" data-fade method="POST" novalidate>
         <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off">
         <input required name="Name" type="text" placeholder="Full name" data-i18n-placeholder="contact.name" class="rounded-lg px-4 py-3 text-sm sm:col-span-1">
-        <input required name="Company" type="text" placeholder="Company" data-i18n-placeholder="contact.company" class="rounded-lg px-4 py-3 text-sm sm:col-span-1">
-        <!-- Company email + one-time code: the inquiry can only be sent once the email is verified -->
+        <input name="Company" type="text" placeholder="Company" data-i18n-placeholder="contact.company" class="rounded-lg px-4 py-3 text-sm sm:col-span-1">
+        <select name="Inquiry Type" class="rounded-lg px-4 py-3 text-sm sm:col-span-2">
+          <option class="bg-white text-slate-900" data-inquiry="demo" data-i18n="contact.opt1">I'd like to request a demo</option>
+          <option class="bg-white text-slate-900" data-inquiry="trial" data-i18n="contact.opt5">Free Trial / Sales Inquiry</option>
+          <option class="bg-white text-slate-900" data-inquiry="industry" data-i18n="contact.opt6">Custom Industry Enablement</option>
+          <option class="bg-white text-slate-900" data-i18n="contact.opt2">I'm interested in partnership</option>
+          <option class="bg-white text-slate-900" data-i18n="contact.opt3">I'm an investor / venture partner</option>
+          <option class="bg-white text-slate-900" data-i18n="contact.opt4">General inquiry</option>
+        </select>
+        <!-- Email + one-time code: a demo request can only be sent once a company email is verified -->
         <div class="sm:col-span-2" data-otp>
           <div class="flex gap-2">
             <input required name="Email" type="email" autocomplete="email" placeholder="Work email" data-i18n-placeholder="contact.email" class="rounded-lg px-4 py-3 text-sm flex-1 min-w-0" data-otp-email>
@@ -43,18 +51,10 @@
             <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit code" data-i18n-placeholder="otp.codePh" class="rounded-lg px-4 py-3 text-sm flex-1 min-w-0 tracking-widest" data-otp-code>
             <button type="button" class="btn btn-primary text-sm whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed" data-otp-verify data-i18n="otp.verify">Verify</button>
           </div>
-          <p class="mt-2 text-xs text-slate-500" data-otp-msg data-i18n="otp.note">We only accept company email addresses. We'll email you a one-time code to confirm yours.</p>
+          <p class="mt-2 text-xs text-slate-500" data-otp-msg data-i18n="otp.note">Demo requests need a company email address. We'll email you a one-time code to confirm yours.</p>
         </div>
         <input name="Industry" type="text" placeholder="Industry" data-i18n-placeholder="contact.industry" class="rounded-lg px-4 py-3 text-sm sm:col-span-1">
         <input name="Regulatory framework / country" type="text" placeholder="Regulatory framework / country (optional)" data-i18n-placeholder="contact.framework" class="rounded-lg px-4 py-3 text-sm sm:col-span-1">
-        <select name="Inquiry Type" class="rounded-lg px-4 py-3 text-sm sm:col-span-2">
-          <option class="bg-white text-slate-900" data-i18n="contact.opt1">I'd like to request a demo</option>
-          <option class="bg-white text-slate-900" data-inquiry="trial" data-i18n="contact.opt5">Free Trial / Sales Inquiry</option>
-          <option class="bg-white text-slate-900" data-inquiry="industry" data-i18n="contact.opt6">Custom Industry Enablement</option>
-          <option class="bg-white text-slate-900" data-i18n="contact.opt2">I'm interested in partnership</option>
-          <option class="bg-white text-slate-900" data-i18n="contact.opt3">I'm an investor / venture partner</option>
-          <option class="bg-white text-slate-900" data-i18n="contact.opt4">General inquiry</option>
-        </select>
         <textarea name="What would you like to validate" placeholder="What would you like to check? (e.g. supplement labels, cosmetic product pages, food ads)" data-i18n-placeholder="contact.validate" rows="2" class="rounded-lg px-4 py-3 text-sm sm:col-span-2"></textarea>
         <textarea name="Message" placeholder="Tell us about your products and markets" data-i18n-placeholder="contact.message" rows="4" class="rounded-lg px-4 py-3 text-sm sm:col-span-2"></textarea>
         <button type="submit" disabled class="btn btn-primary sm:col-span-2 disabled:opacity-60 disabled:cursor-not-allowed" data-i18n="contact.submit">Send inquiry</button>

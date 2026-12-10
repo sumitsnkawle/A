@@ -1,22 +1,23 @@
 # Contact form backend (company-email verification)
 
-The contact form on the website only sends an inquiry after the visitor has
-proved they own a **company email address**:
+The contact form on the website only sends a **demo request** after the visitor
+has proved they own a **company email address**. Other inquiry types (trial,
+partnership, investor, general) are sent without this check.
 
-1. They enter their work email and click **Send code**.
+1. With "I'd like to request a demo" selected, they enter their work email and click **Send code**.
    Personal addresses (Gmail, Outlook, Yahoo, iCloud, Proton …), throwaway
    inboxes (Mailinator, 10 Minute Mail …) and domains that cannot receive email
    are refused.
 2. A 6-digit code is emailed to them (valid 10 minutes, 5 tries).
-3. They enter the code and click **Verify**. Only then can the form be sent.
+3. They enter the code and click **Verify**. Only then can the demo request be sent.
 4. The inquiry is emailed to `info@axionast.com`, with the verified address as
    Reply-To.
 
 The site is static (GitHub Pages), so this runs as a small
 [Cloudflare Worker](https://developers.cloudflare.com/workers/) (`otp-worker.js`).
 The code is generated, stored and checked only on the server, and the worker
-refuses any inquiry without a valid verification token, so bots can't skip the
-check by posting to the endpoint directly. It also rate-limits by address and by IP.
+refuses any demo request without a valid verification token, so bots can't skip
+the check by posting to the endpoint directly. It also rate-limits by address and by IP.
 
 Emails are sent with [Resend](https://resend.com) (free tier: 3,000 emails/month).
 

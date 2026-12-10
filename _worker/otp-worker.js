@@ -6,7 +6,8 @@
  *
  *   /send-code    {email, lang}            -> {ok}            emails a 6-digit code
  *   /verify-code  {email, code}            -> {ok, token}     token proves the email was verified
- *   /submit       {token, fields, _honey}  -> {ok}            emails the inquiry to MAIL_TO
+ *   /submit       {token, demo, fields, _honey} -> {ok}       emails the inquiry to MAIL_TO
+ *                 (a demo request needs the token; other inquiries are accepted without it)
  *
  * Errors come back as {ok:false, error:"<code>"} with a 4xx/5xx status. Codes:
  *   invalid_email, personal_email, no_mail_server, rate_limited, bad_code,
@@ -167,17 +168,20 @@ async function verifyCode(body, env, reply, fail) {
 
 async function submit(body, ip, env, reply, fail) {
   if (body._honey) return reply({ ok: true });  // a bot filled the hidden field: pretend it worked
-  const email = await readToken(env, body.token);
-  if (!email) return fail('unverified', 401);
+  const fields = body.fields && typeof body.fields === 'object' ? body.fields : {};
+  // Demo requests need a verified company email; other inquiries only a well-formed one.
+  const verified = await readToken(env, body.token);
+  if (body.demo && !verified) return fail('unverified', 401);
+  const email = verified || normalizeEmail(fields.Email);
+  if (!EMAIL_RE.test(email)) return fail('invalid_email');
   if (!(await underLimit(env, `rl:submit:${ip}`, MAX_SUBMITS_PER_IP))) return fail('rate_limited', 429);
 
-  const fields = body.fields && typeof body.fields === 'object' ? body.fields : {};
-  const rows = [['Email (verified)', email]];
+  const rows = [[verified ? 'Email (verified)' : 'Email (not verified)', email]];
   for (const [name, value] of Object.entries(fields).slice(0, 20)) {
     if (/email/i.test(name)) continue;  // only the verified address is trusted
     rows.push([String(name).slice(0, 80), String(value ?? '').slice(0, 5000)]);
   }
-  const inquiry = String(fields['Inquiry Type'] || 'Inquiry').slice(0, 80);
+  const inquiry = body.demo ? 'Demo request (verified company email)' : String(fields['Inquiry Type'] || 'Inquiry').slice(0, 80);
   const sent = await sendMail(env, {
     to: env.MAIL_TO,
     reply_to: email,
