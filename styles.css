@@ -376,6 +376,7 @@ summary{display:list-item}
 .text-center{text-align:center}
 .text-emerald-300{color:#6ee7b7}
 .text-emerald-400{color:#34d399}
+.text-emerald-600{color:#059669}
 .text-emerald-700{color:#047857}
 .text-end{text-align:end}
 .text-lg{font-size:1.125rem;line-height:1.75rem}
@@ -400,6 +401,7 @@ summary{display:list-item}
 .top-6{top:1.5rem}
 .top-\[45\%\]{top:45%}
 .tracking-tight{letter-spacing:-0.025em}
+.tracking-widest{letter-spacing:0.1em}
 .transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,translate,scale,rotate,filter,backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:150ms}
 .transition-shadow{transition-property:box-shadow;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:150ms}
 .transition-transform{transition-property:transform,translate,scale,rotate;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:150ms}

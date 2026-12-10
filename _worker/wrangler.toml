@@ -1,0 +1,23 @@
+# Cloudflare Worker: contact form backend with company-email verification.
+# Deploy steps are in README.md.
+name = "axion-contact"
+main = "otp-worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+MAIL_FROM = "Axion Regulus <verify@axionast.com>"
+MAIL_TO = "info@axionast.com"
+ALLOWED_ORIGINS = "https://axionast.com,https://www.axionast.com"
+
+# Create it with:  npx wrangler kv namespace create OTP_KV
+# then paste the id it prints here.
+[[kv_namespaces]]
+binding = "OTP_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Route the worker to api.axionast.com (the address the site calls).
+# Requires axionast.com to be a zone on your Cloudflare account; otherwise remove
+# this block, use the *.workers.dev address and set CONTACT_API in _source/index.html.
+[[routes]]
+pattern = "api.axionast.com"
+custom_domain = true

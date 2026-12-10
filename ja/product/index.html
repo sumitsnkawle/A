@@ -167,6 +167,9 @@
   .btn-outline-light:hover{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.5);}
   .btn-white{background:#fff; color:var(--navy-900);}
   .btn-white:hover{background:var(--brand-50);}
+  /* Contact form messages (set from script) */
+  [data-tone="ok"]{color:#059669;} [data-tone="err"]{color:#dc2626;} [data-tone="muted"]{color:#64748b;}
+  [data-otp-email][readonly]{background:#f0fdf4; border-color:#a7f3d0;}
   .link-arrow{display:inline-flex; align-items:center; gap:.35rem; font-weight:600; color:var(--brand);}
   .link-arrow:hover{color:var(--brand-600);}
 
@@ -848,6 +851,7 @@ en: {
 "faq.q11":"Can Axion Regulus support different regulatory frameworks?","faq.a11":"Yes. The built-in library covers key regimes including the UAE (Municipality, ESMA, MoHAP, Media Law), the EU (Cosmetics, Food Safety and EFSA), the UK, the US (FDA, FTC), India (FSSAI), Switzerland and Russia/EAEU. You can also add any other framework or internal policy to your workspace.",
 "faq.q12":"How can we evaluate Axion Regulus?","faq.a12":"Start a 7-day free trial with 10 scans; no credit card is needed. You can also request a live demonstration: bring a regulation, a policy requirement, or a label, product page or ad, and the Axion team will show how it is checked.","faq.q13":"Which markets and regulations are included?","faq.a13":"Axion Regulus includes a pre-loaded global library of more than 42,100 executable compliance rules, drawn from 113 official regulator sources across 78 markets and 12 major ad platforms. You can start checking content straight away, without uploading the regulations yourself.","faq.q14":"Does Axion Regulus work in other languages?","faq.a14":"Yes. It has a multi-language interface, can scan content in multiple languages and produces localized audit reports.","faq.q15":"Can Axion Regulus be used in other regulated industries?","faq.a15":"Yes. Beyond food, supplements and cosmetics, additional industries can be enabled on demand. You share the regulations, compliance standards or internal policies that apply to you, our team configures and validates the rule set in your dedicated workspace, and you then check your content against it. Use “Request Industry Setup” on the Industries page to get started.","faq.q16":"Is there a free trial?","faq.a16":"Yes. The 7-day free trial includes 10 scans and does not require a credit card. Start it from the pricing page, or contact our sales team if you have questions first.","faq.q17":"How do I log in to Axion Regulus?","faq.a17":"Use the Login button at the top of this website, or go directly to ai.axionast.com.","faq.q18":"What counts as a scan, and do unused scans roll over?","faq.a18":"One scan is one complete compliance check of a label, product page or advert, including revised versions as you iterate. Uploading a file on its own doesn't use a scan. Unused monthly scans roll over for up to 30 days on Plus and Pro plans, and up to 60 days on annual plans.",
 "contact.success":"Thank you — your message has been sent to our team.","contact.error":"Something went wrong. Please email us directly at info@axionast.com.",
+"otp.send":"Send code","otp.resend":"Resend code","otp.verify":"Verify","otp.verified":"Verified","otp.codePh":"6-digit code","otp.note":"We only accept company email addresses. We'll email you a one-time code to confirm yours.","otp.sent":"We've sent a 6-digit code to your email. Enter it below — it expires in 10 minutes.","otp.verifiedNote":"Email verified. You can now send your inquiry. (Click the email field to change it.)","otp.invalid":"Please enter a valid email address.","otp.personal":"Please use your company email address. Personal and temporary addresses (Gmail, Outlook, Yahoo, iCloud…) are not accepted.","otp.noDomain":"This email domain can't receive email. Please check the address.","otp.wait":"Please wait a minute before trying again.","otp.badCode":"That code is incorrect. Please check it and try again.","otp.expired":"That code has expired. Please request a new one.","otp.tooMany":"Too many incorrect attempts. Please request a new code.","otp.required":"Please verify your company email before sending your inquiry.","otp.error":"We couldn't send the code. Please try again, or email us at info@axionast.com.",
 "footer.tagline":"AI claims compliance for food, supplement and cosmetics brands — AI with Supervision.","footer.productHeading":"Product",
 "footer.linkRegulus":"Axion Regulus","footer.linkHandbook":"User Handbook","footer.companyHeading":"Company","footer.connectHeading":"Connect","footer.linkedin":"LinkedIn",
 "footer.copyrightPre":"© ","footer.copyrightPost":" Axion Consultancy Services. All rights reserved.","footer.privacy":"Privacy Policy","footer.terms":"Terms of Service",
@@ -1003,6 +1007,7 @@ ja: {
 "faq.q11":"Axion Regulusは異なる規制フレームワークに対応できますか？","faq.a11":"はい。内蔵ライブラリは主要な規制をカバーしています。UAE（Municipality、ESMA、MoHAP、メディア法）、EU（化粧品、食品安全、EFSA）、英国、米国（FDA、FTC）、インド（FSSAI）、スイス、ロシア/ユーラシア経済連合などです。その他の枠組みや社内方針をワークスペースに追加することもできます。",
 "faq.q12":"Axion Regulusをどのように評価すればよいですか？","faq.a12":"10 スキャン付きの 7 日間無料トライアルを開始できます。クレジットカードは不要です。ライブデモも申し込めます。規制文書、社内要件、またはラベル・商品ページ・広告をお持ちいただければ、Axion チームがチェックの流れをご紹介します。","faq.q13":"どの市場と規制が含まれていますか？","faq.a13":"Axion Regulus には、78 の市場にわたる 113 の公的規制当局ソースと 12 の主要広告プラットフォームに基づく、42,100 件以上の実行可能なコンプライアンスルールを備えたグローバルライブラリがプリロードされています。規制を自分でアップロードしなくても、すぐにチェックを始められます。","faq.q14":"Axion Regulus は他の言語でも使えますか？","faq.a14":"はい。多言語インターフェースを備え、複数言語のコンテンツをスキャンし、現地語の監査レポートを作成できます。","faq.q15":"Axion Regulus は他の規制業界でも使えますか？","faq.a15":"はい。食品・サプリメント・化粧品以外の業界にもオンデマンドで対応します。適用される規制、基準、社内方針をご提供いただければ、当社チームが専用ワークスペースでルールセットを設定・検証し、その後コンテンツをチェックできます。「業界」ページの「業界セットアップを依頼する」から始めてください。","faq.q16":"無料トライアルはありますか？","faq.a16":"はい。7 日間の無料トライアルには 10 スキャンが含まれ、クレジットカードは不要です。料金ページから開始するか、ご質問があれば先に営業チームにお問い合わせください。","faq.q17":"Axion Regulus にログインするには？","faq.a17":"このサイト上部の「ログイン」ボタンを使うか、ai.axionast.com に直接アクセスしてください。","faq.q18":"何が 1 スキャンになりますか？未使用のスキャンは繰り越せますか？","faq.a18":"1 スキャンは、ラベル、商品ページ、広告 1 件の完全なコンプライアンスチェックで、改訂を重ねた修正版も含まれます。ファイルをアップロードするだけではスキャンは消費されません。Plus と Pro では未使用の月間スキャンを最大 30 日間、年払いでは最大 60 日間繰り越せます。",
 "contact.success":"ありがとうございます — メッセージが弊社チームに送信されました。","contact.error":"エラーが発生しました。info@axionast.com まで直接ご連絡ください。",
+"otp.send":"コードを送信","otp.resend":"コードを再送信","otp.verify":"確認","otp.verified":"確認済み","otp.codePh":"6桁のコード","otp.note":"会社のメールアドレスのみ受け付けています。確認のためワンタイムコードをお送りします。","otp.sent":"6桁のコードをメールでお送りしました。下に入力してください（有効期限は10分です）。","otp.verifiedNote":"メールアドレスが確認されました。お問い合わせを送信できます。（変更するにはメール欄をクリックしてください。）","otp.invalid":"有効なメールアドレスを入力してください。","otp.personal":"会社のメールアドレスをご利用ください。個人用・一時的なアドレス（Gmail、Outlook、Yahoo、iCloud など）は受け付けていません。","otp.noDomain":"このドメインはメールを受信できません。アドレスをご確認ください。","otp.wait":"1分ほど待ってから再度お試しください。","otp.badCode":"コードが正しくありません。確認して再度お試しください。","otp.expired":"コードの有効期限が切れました。新しいコードをリクエストしてください。","otp.tooMany":"誤った入力が多すぎます。新しいコードをリクエストしてください。","otp.required":"お問い合わせを送信する前に、会社のメールアドレスを確認してください。","otp.error":"コードを送信できませんでした。再度お試しいただくか、info@axionast.com までご連絡ください。",
 "footer.tagline":"食品・サプリメント・化粧品ブランドのためのAI表示コンプライアンス — 人的監督付きのAI。","footer.productHeading":"製品",
 "footer.linkRegulus":"Axion Regulus","footer.linkHandbook":"ユーザーハンドブック","footer.companyHeading":"会社情報","footer.connectHeading":"つながる","footer.linkedin":"LinkedIn",
 "footer.copyrightPre":"© ","footer.copyrightPost":" Axion Consultancy Services. All rights reserved.","footer.privacy":"プライバシーポリシー","footer.terms":"利用規約",
@@ -1142,39 +1147,135 @@ window.addEventListener('scroll', () => {
 })();
 // end draft:founder
 
-// Contact form -> emails info@axionast.com via FormSubmit (free, no backend required)
+// Contact form -> emails info@axionast.com through the contact API (a Cloudflare
+// Worker, see _worker/README.md). The inquiry can only be sent after the visitor
+// verifies a company email address with a one-time code; the API enforces this.
+const CONTACT_API = 'https://api.axionast.com';
+// Instant feedback only: the API holds the full list and makes the decision.
+const PERSONAL_EMAIL_DOMAINS = new Set(('gmail.com googlemail.com yahoo.com ymail.com rocketmail.com hotmail.com outlook.com live.com msn.com ' +
+  'aol.com icloud.com me.com mac.com proton.me protonmail.com pm.me gmx.com gmx.net gmx.de web.de mail.com zoho.com ' +
+  'yandex.com yandex.ru mail.ru qq.com 163.com 126.com foxmail.com naver.com hanmail.net rediffmail.com orange.fr free.fr ' +
+  'libero.it mailinator.com yopmail.com guerrillamail.com 10minutemail.com temp-mail.org tempmail.com').split(' '));
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
   const inquiry = new URLSearchParams(location.search).get('inquiry');
   const choice = inquiry && contactForm.querySelector(`option[data-inquiry="${CSS.escape(inquiry)}"]`);
   if (choice) choice.selected = true;
-}
-if (contactForm) contactForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const status = contactForm.querySelector('[data-status]');
-  const btn = contactForm.querySelector('button[type="submit"]');
-  btn.disabled = true;
-  btn.textContent = t(currentLang, 'contact.sending');
-  status.className = 'text-sm sm:col-span-2 text-center text-slate-500';
-  status.textContent = '';
-  try {
-    const res = await fetch(contactForm.action, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(contactForm)
+
+  const $ = (sel) => contactForm.querySelector(sel);
+  const emailInput = $('[data-otp-email]'), sendBtn = $('[data-otp-send]'), okBadge = $('[data-otp-ok]');
+  const step = $('[data-otp-step]'), codeInput = $('[data-otp-code]'), verifyBtn = $('[data-otp-verify]');
+  const otpMsg = $('[data-otp-msg]'), submitBtn = $('button[type="submit"]'), status = $('[data-status]');
+  const OTP_ERRORS = {
+    invalid_email: 'otp.invalid', personal_email: 'otp.personal', no_mail_server: 'otp.noDomain',
+    rate_limited: 'otp.wait', bad_code: 'otp.badCode', code_expired: 'otp.expired',
+    too_many_attempts: 'otp.tooMany', unverified: 'otp.required',
+  };
+  let token = null, verifiedEmail = null;
+
+  const say = (el, key, tone) => { el.dataset.i18n = key; el.textContent = t(currentLang, key); el.dataset.tone = tone || ''; };
+  const show = (el, on, display) => { el.classList.remove('hidden'); el.style.display = on ? display : 'none'; };
+  const normalized = () => emailInput.value.trim().toLowerCase();
+  const api = async (path, body) => {
+    const res = await fetch(CONTACT_API + path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
     });
-    if (!res.ok) throw new Error('Request failed');
-    status.className = 'text-sm sm:col-span-2 text-center text-emerald-600';
-    status.textContent = t(currentLang, 'contact.success');
-    contactForm.reset();
-  } catch (err) {
-    status.className = 'text-sm sm:col-span-2 text-center text-red-600';
-    status.textContent = t(currentLang, 'contact.error');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = t(currentLang, 'contact.submit');
-  }
-});
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) throw new Error(data.error || 'server_error');
+    return data;
+  };
+  const localCheck = (email) => {
+    if (!/^[^\s@]+@([^\s@.]+\.)+[^\s@.]{2,}$/.test(email)) return 'invalid_email';
+    if (PERSONAL_EMAIL_DOMAINS.has(email.split('@')[1])) return 'personal_email';
+    return null;
+  };
+  const resetVerification = () => {
+    token = verifiedEmail = null;
+    emailInput.readOnly = false;
+    show(okBadge, false, 'inline-flex');
+    show(sendBtn, true, 'inline-flex');
+    show(step, false, 'flex');
+    say(sendBtn, 'otp.send');
+    submitBtn.disabled = true;
+  };
+
+  emailInput.addEventListener('input', () => {
+    if (token || step.style.display === 'flex') resetVerification();
+    say(otpMsg, 'otp.note', 'muted');
+  });
+  emailInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendBtn.click(); } });
+  codeInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); verifyBtn.click(); } });
+  codeInput.addEventListener('input', () => { codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 6); });
+  // "Change email" after verifying: clicking the locked field unlocks it
+  emailInput.addEventListener('click', () => { if (token) { resetVerification(); say(otpMsg, 'otp.note', 'muted'); } });
+
+  sendBtn.addEventListener('click', async () => {
+    const email = normalized();
+    const problem = localCheck(email);
+    if (problem) { say(otpMsg, OTP_ERRORS[problem], 'err'); emailInput.focus(); return; }
+    sendBtn.disabled = true;
+    say(sendBtn, 'contact.sending');
+    try {
+      await api('/send-code', { email, lang: currentLang });
+      show(step, true, 'flex');
+      say(sendBtn, 'otp.resend');
+      say(otpMsg, 'otp.sent', 'ok');
+      codeInput.value = '';
+      codeInput.focus();
+    } catch (err) {
+      say(sendBtn, step.style.display === 'flex' ? 'otp.resend' : 'otp.send');
+      say(otpMsg, OTP_ERRORS[err.message] || 'otp.error', 'err');
+    } finally {
+      sendBtn.disabled = false;
+    }
+  });
+
+  verifyBtn.addEventListener('click', async () => {
+    const email = normalized(), code = codeInput.value.trim();
+    if (!/^\d{6}$/.test(code)) { say(otpMsg, 'otp.badCode', 'err'); codeInput.focus(); return; }
+    verifyBtn.disabled = true;
+    try {
+      const data = await api('/verify-code', { email, code });
+      token = data.token; verifiedEmail = email;
+      emailInput.readOnly = true;
+      show(step, false, 'flex');
+      show(sendBtn, false, 'inline-flex');
+      show(okBadge, true, 'inline-flex');
+      say(otpMsg, 'otp.verifiedNote', 'ok');
+      submitBtn.disabled = false;
+    } catch (err) {
+      if (err.message === 'too_many_attempts' || err.message === 'code_expired') { codeInput.value = ''; }
+      say(otpMsg, OTP_ERRORS[err.message] || 'otp.error', 'err');
+    } finally {
+      verifyBtn.disabled = false;
+    }
+  });
+
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.textContent = '';
+    if (!token || verifiedEmail !== normalized()) { say(status, 'otp.required', 'err'); emailInput.focus(); return; }
+    const missing = [...contactForm.querySelectorAll('[required]')].find(el => !el.value.trim());
+    if (missing) { missing.reportValidity(); missing.focus(); return; }
+    submitBtn.disabled = true;
+    say(submitBtn, 'contact.sending');
+    const fields = {};
+    new FormData(contactForm).forEach((value, name) => { if (name !== '_honey') fields[name] = String(value); });
+    try {
+      await api('/submit', { token, fields, _honey: contactForm.elements._honey.value });
+      say(status, 'contact.success', 'ok');
+      contactForm.reset();
+      resetVerification();
+      say(otpMsg, 'otp.note', 'muted');
+    } catch (err) {
+      if (err.message === 'unverified') { resetVerification(); say(otpMsg, 'otp.required', 'err'); }
+      say(status, err.message === 'rate_limited' ? 'otp.wait' : 'contact.error', 'err');
+    } finally {
+      say(submitBtn, 'contact.submit');
+      submitBtn.disabled = !token;
+    }
+  });
+}
 
 // GSAP fade-up + counters
 window.addEventListener('load', () => {
