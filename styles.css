@@ -350,6 +350,7 @@ summary{display:list-item}
 .start-6{inset-inline-start:1.5rem}
 .text-2xl{font-size:1.5rem;line-height:2rem}
 .text-3xl{font-size:1.875rem;line-height:2.25rem}
+.text-4xl{font-size:2.25rem;line-height:2.5rem}
 .text-\[\#0b7d6c\]{color:#0b7d6c}
 .text-\[\#0f9f8a\]{color:#0f9f8a}
 .text-\[\#11643a\]{color:#11643a}
@@ -479,6 +480,7 @@ summary{display:list-item}
 @media (min-width:40rem){.sm\:w-\[92vw\]{width:92vw}}
 @media (min-width:48rem){.md\:block{display:block}}
 @media (min-width:48rem){.md\:flex{display:flex}}
+@media (min-width:48rem){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:48rem){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:48rem){.md\:grid-cols-\[1fr_minmax\(0\,380px\)\]{grid-template-columns:1fr minmax(0,380px)}}
 @media (min-width:48rem){.md\:h-\[72px\]{height:72px}}
@@ -524,5 +526,6 @@ summary{display:list-item}
 @media (min-width:64rem){.lg\:text-end{text-align:end}}
 @media (min-width:64rem){.lg\:top-28{top:7rem}}
 @media (min-width:80rem){.xl\:flex{display:flex}}
+@media (min-width:80rem){.xl\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:80rem){.xl\:hidden{display:none}}
 }

@@ -1,5 +1,6 @@
 <!-- Content of the "Pricing" page (its <main>). tools/build_pages.py wraps it in the site header, footer and scripts.
-     Prices are in AED excluding VAT (USD at about AED 3.6725). Enterprise deliberately shows no price: it is quoted by the team. -->
+     Prices are in AED excluding VAT (USD at about AED 3.6725). Enterprise deliberately shows no price: it is quoted by the team.
+     Per-check cost in the comparison section: Pro 6,499/500 = AED 13, Essentials 699/30 = AED 23; update it with the plans. -->
 <!-- Page header -->
 <section class="dark relative overflow-hidden pt-28 pb-14 lg:pt-36 lg:pb-20">
   <div class="absolute inset-0 bg-grid-dark pointer-events-none [mask-image:radial-gradient(80%_70%_at_50%_0%,#000_40%,transparent_100%)]"></div>
@@ -29,10 +30,26 @@
       </div>
     </div>
     <p class="text-center text-sm font-semibold text-[var(--brand)]" data-i18n="price.save2">Pay annually and get 2 months free</p>
-    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+    <div class="mt-8 grid sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+      <div class="card relative p-6 sm:p-7 flex flex-col fade-up" data-fade>
+        <h3 class="font-display text-xl font-bold text-[var(--ink)]" data-i18n="price.essN">Essentials</h3>
+        <p class="mt-1.5 text-sm text-[var(--body)] leading-relaxed min-h-[2.75rem]" data-i18n="price.essD">For small brands with a few product launches a year.</p>
+        <div class="mt-5 pb-5 border-b border-[var(--line)] min-h-[6.5rem]">
+          <div class="flex items-baseline gap-1.5"><span class="font-display text-3xl font-extrabold text-[var(--ink)]">AED 699</span><span class="text-sm text-[var(--muted)]" data-i18n="price.perMonth">/ month</span></div>
+          <div class="text-xs text-[var(--muted)] mt-1">≈ USD 190</div>
+          <div class="text-xs text-[var(--body)] mt-2"><span data-i18n="price.annualLabel">Annual billing</span>: <span class="font-semibold text-[var(--ink)]">AED 6,990</span></div>
+        </div>
+        <ul class="mt-5 space-y-3 text-sm text-[var(--ink)]">
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.scans30">30 scans per month</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.u2">2 users</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.ws1">1 workspace</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.allCore">Full compliance workflow</span></li>
+        </ul>
+        <div class="mt-auto pt-8 space-y-2.5"><a href="contact/?inquiry=trial#contact" class="btn btn-secondary w-full !px-4 !text-sm" data-i18n="price.trialCta">Start 7-Day Free Trial</a><a href="contact/?inquiry=trial#contact" class="block text-center text-sm font-semibold text-[var(--brand)] py-1.5" data-i18n="price.salesCta">Contact Sales</a></div>
+      </div>
       <div class="card relative p-6 sm:p-7 flex flex-col fade-up" data-fade>
         <h3 class="font-display text-xl font-bold text-[var(--ink)]" data-i18n="price.starterN">Starter</h3>
-        <p class="mt-1.5 text-sm text-[var(--body)] leading-relaxed min-h-[2.75rem]" data-i18n="price.starterD">For small brands and teams getting started.</p>
+        <p class="mt-1.5 text-sm text-[var(--body)] leading-relaxed min-h-[2.75rem]" data-i18n="price.starterD">For brand teams with regular launches and campaigns.</p>
         <div class="mt-5 pb-5 border-b border-[var(--line)] min-h-[6.5rem]">
           <div class="flex items-baseline gap-1.5"><span class="font-display text-3xl font-extrabold text-[var(--ink)]">AED 1,699</span><span class="text-sm text-[var(--muted)]" data-i18n="price.perMonth">/ month</span></div>
           <div class="text-xs text-[var(--muted)] mt-1">≈ USD 463</div>
@@ -81,23 +98,58 @@
         </ul>
         <div class="mt-auto pt-8 space-y-2.5"><a href="contact/?inquiry=trial#contact" class="btn btn-secondary w-full !px-4 !text-sm" data-i18n="price.trialCta">Start 7-Day Free Trial</a><a href="contact/?inquiry=trial#contact" class="block text-center text-sm font-semibold text-[var(--brand)] py-1.5" data-i18n="price.salesCta">Contact Sales</a></div>
       </div>
-      <div class="rounded-2xl bg-[var(--navy-900)] relative p-6 sm:p-7 flex flex-col fade-up" data-fade>
+    </div>
+    <div class="mt-5 rounded-2xl bg-[var(--navy-900)] p-6 sm:p-8 grid lg:grid-cols-12 gap-6 lg:gap-8 lg:items-center fade-up" data-fade>
+      <div class="lg:col-span-4">
         <h3 class="font-display text-xl font-bold text-white" data-i18n="price.entN">Enterprise</h3>
-        <p class="mt-1.5 text-sm text-[#a9b8cc] leading-relaxed min-h-[2.75rem]" data-i18n="price.entD">For groups that need their own installation, integrations or a custom setup.</p>
-        <div class="mt-5 pb-5 border-b border-white/10 min-h-[6.5rem]">
-          <div class="font-display text-3xl font-extrabold text-white" data-i18n="price.entPrice">Let's talk</div>
-          <div class="text-xs text-[#a9b8cc] mt-2" data-i18n="price.entNote">Pricing agreed with our team</div>
-        </div>
-        <ul class="mt-5 space-y-3 text-sm text-white">
-          <li class="flex gap-3"><svg class="w-5 h-5 text-[#5aa2ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.entF1">Standalone or private-cloud installation</span></li>
-          <li class="flex gap-3"><svg class="w-5 h-5 text-[#5aa2ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.entF2">Multiple workspaces and business units</span></li>
-          <li class="flex gap-3"><svg class="w-5 h-5 text-[#5aa2ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.entF3">Custom configuration and integrations</span></li>
-          <li class="flex gap-3"><svg class="w-5 h-5 text-[#5aa2ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.entF4">Implementation, onboarding and training</span></li>
-        </ul>
-        <div class="mt-auto pt-8"><a href="contact/?inquiry=trial#contact" class="btn btn-white w-full !px-4 !text-sm" data-i18n="price.ctaSales">Contact sales</a></div>
+        <p class="mt-1.5 text-sm text-[#a9b8cc] leading-relaxed" data-i18n="price.entD">For groups that need their own installation, integrations or a custom setup.</p>
+        <div class="mt-4 font-display text-3xl font-extrabold text-white" data-i18n="price.entPrice">Let's talk</div>
+        <div class="text-xs text-[#a9b8cc] mt-1" data-i18n="price.entNote">Pricing agreed with our team</div>
       </div>
+      <ul class="lg:col-span-5 grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm text-white">
+        <li class="flex gap-3"><svg class="w-5 h-5 text-[#5aa2ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.entF1">Standalone or private-cloud installation</span></li>
+        <li class="flex gap-3"><svg class="w-5 h-5 text-[#5aa2ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.entF2">Multiple workspaces and business units</span></li>
+        <li class="flex gap-3"><svg class="w-5 h-5 text-[#5aa2ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.entF3">Custom configuration and integrations</span></li>
+        <li class="flex gap-3"><svg class="w-5 h-5 text-[#5aa2ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.entF4">Implementation, onboarding and training</span></li>
+      </ul>
+      <div class="lg:col-span-3"><a href="contact/?inquiry=trial#contact" class="btn btn-white w-full !px-4 !text-sm" data-i18n="price.ctaSales">Contact sales</a></div>
     </div>
     <p class="mt-6 text-center text-xs text-[var(--muted)]" data-i18n="price.note">Prices in UAE dirhams (AED), excluding 5% VAT. USD amounts are approximate.</p>
+  </div>
+</section>
+
+<!-- Cost compared with a manual consultant review. Consultant figures are typical published
+     ranges (UAE and other markets); Axion figures are plan price / monthly scans (Pro to Essentials). -->
+<section class="section-pad border-b border-[var(--line)]">
+  <div class="wrap">
+    <div class="max-w-3xl fade-up" data-fade>
+      <p class="eyebrow mb-4" data-i18n="price.cmpKicker">COMPARE THE COST</p>
+      <h2 class="h2" data-i18n="price.cmpTitle">A fraction of the cost of a manual review</h2>
+      <p class="lead mt-4" data-i18n="price.cmpDesc">Having a regulatory consultant review a single label, product page or ad typically costs AED 500 or more, for each market. With Axion Regulus, a complete check costs AED 13–23, depending on your plan.</p>
+    </div>
+    <div class="mt-10 grid md:grid-cols-2 gap-5">
+      <div class="card p-6 sm:p-8 fade-up" data-fade>
+        <h3 class="font-display text-lg font-bold text-[var(--ink)]" data-i18n="price.cmpManualT">Manual consultant review</h3>
+        <div class="mt-4 font-display text-4xl font-extrabold text-[var(--ink)]"><span dir="ltr">AED 500+</span></div>
+        <p class="mt-1 text-sm text-[var(--muted)]" data-i18n="price.cmpManualU">per label, per market</p>
+        <ul class="mt-6 space-y-3 text-sm text-[var(--body)]">
+          <li class="flex gap-3"><svg class="w-5 h-5 text-slate-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5M12 15.5v.5"/></svg><span data-i18n="price.cmpM1">Billed per item or by the hour</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-slate-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5M12 15.5v.5"/></svg><span data-i18n="price.cmpM2">Each revision may be reviewed and billed again</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-slate-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5M12 15.5v.5"/></svg><span data-i18n="price.cmpM3">Turnaround depends on the consultant's schedule</span></li>
+        </ul>
+      </div>
+      <div class="card border-2 border-[var(--brand)]! p-6 sm:p-8 fade-up" data-fade>
+        <h3 class="font-display text-lg font-bold text-[var(--ink)]">Axion Regulus</h3>
+        <div class="mt-4 font-display text-4xl font-extrabold text-[var(--brand)]"><span dir="ltr">AED 13–23</span></div>
+        <p class="mt-1 text-sm text-[var(--muted)]" data-i18n="price.cmpAxionU">per check, depending on your plan</p>
+        <ul class="mt-6 space-y-3 text-sm text-[var(--ink)]">
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.cmpA1">Revised versions are covered by the same scan</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.cmpA2">Findings with source references for every flagged claim</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.cmpA3">Check content whenever your team needs to</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-6 text-xs text-[var(--muted)] max-w-4xl" data-i18n="price.cmpNote">Consultant prices are typical ranges published by consultancies in the UAE and other markets, and vary by provider and scope. Axion Regulus supports your team's review; it does not replace qualified legal or regulatory advice where you need it.</p>
   </div>
 </section>
 
