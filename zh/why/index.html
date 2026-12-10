@@ -1227,7 +1227,11 @@ window.addEventListener('scroll', () => {
 // Contact form -> emails info@axionast.com through the contact API (a Cloudflare
 // Worker, see _worker/README.md). The inquiry can only be sent after the visitor
 // verifies a company email address with a one-time code; the API enforces this.
-const CONTACT_API = 'https://api.axionast.com';
+// Set CONTACT_API to '' to send through FormSubmit instead (no one-time code; the
+// company-email rule for demo and trial requests is then checked in the browser only).
+// Switched off until the contact API is deployed; set it back to 'https://api.axionast.com' then.
+const CONTACT_API = '';
+const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/info@axionast.com';
 // Instant feedback only: the API holds the full lists and makes the decision.
 const PERSONAL_EMAIL_DOMAINS = new Set(('gmail.com googlemail.com yahoo.com ymail.com rocketmail.com hotmail.com outlook.com live.com msn.com ' +
   'aol.com icloud.com me.com mac.com proton.me protonmail.com pm.me gmx.com gmx.net gmx.de web.de mail.com zoho.com ' +
@@ -1259,7 +1263,8 @@ if (contactForm) {
   const normalized = () => emailInput.value.trim().toLowerCase();
   // Demo and free trial requests need a verified company email; other inquiries take any real address
   const kind = () => typeSelect.selectedOptions[0]?.dataset.inquiry || 'other';
-  const needsCode = () => CODE_INQUIRIES.has(kind());
+  const companyOnly = () => CODE_INQUIRIES.has(kind());
+  const needsCode = () => !!CONTACT_API && companyOnly();
   const api = async (path, body) => {
     const res = await fetch(CONTACT_API + path, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
@@ -1269,6 +1274,19 @@ if (contactForm) {
     return data;
   };
   const validEmail = (email) => /^[^\s@]+@([^\s@.]+\.)+[^\s@.]{2,}$/.test(email);
+  // Fallback while the contact API is off: FormSubmit emails the form to info@axionast.com
+  const sendViaFormSubmit = async (fields) => {
+    const personal = PERSONAL_EMAIL_DOMAINS.has(normalized().split('@')[1]);
+    const body = new FormData();
+    Object.entries(fields).forEach(([k, v]) => body.append(k, v));
+    body.append('_subject', `New inquiry from Axion Regulus website — ${fields['Inquiry Type'] || 'Inquiry'}${personal ? ' (personal email)' : ''}`);
+    body.append('_template', 'table');
+    body.append('_captcha', 'false');
+    body.append('_honey', contactForm.elements._honey.value);
+    const res = await fetch(FORMSUBMIT_URL, { method: 'POST', headers: { Accept: 'application/json' }, body });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || String(data.success) === 'false') throw new Error('server_error');
+  };
   const localCheck = (email, allowPersonal) => {
     if (!validEmail(email)) return 'invalid_email';
     const domain = email.split('@')[1];
@@ -1287,7 +1305,7 @@ if (contactForm) {
     submitBtn.disabled = code && !token;
   };
   // The hint under the email field (shown for demo and trial requests)
-  const hint = () => { if (!token) say(otpMsg, 'otp.note', 'muted'); };
+  const hint = () => { if (!token) say(otpMsg, 'otp.note', needsCode() ? 'muted' : ''); };
   const resetVerification = () => {
     token = verifiedEmail = null;
     codeSent = false;
@@ -1302,7 +1320,7 @@ if (contactForm) {
   emailInput.addEventListener('input', () => { if (token || codeSent) resetVerification(); else { hint(); render(); } });
   // Flag an address that will be refused as soon as the field is left
   emailInput.addEventListener('blur', () => {
-    const email = normalized(), problem = !token && email && localCheck(email, !needsCode());
+    const email = normalized(), problem = !token && email && localCheck(email, !companyOnly());
     if (problem && problem !== 'invalid_email') { say(otpMsg, OTP_ERRORS[problem], 'err'); render(); }
   });
   emailInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && needsCode()) { e.preventDefault(); sendBtn.click(); } });
@@ -1356,7 +1374,7 @@ if (contactForm) {
     if (code && (!token || verifiedEmail !== normalized())) { say(status, 'otp.required', 'err'); emailInput.focus(); return; }
     const missing = [...contactForm.querySelectorAll('[required]')].find(el => !el.value.trim());
     if (missing) { missing.reportValidity(); missing.focus(); return; }
-    const problem = token ? null : localCheck(normalized(), !code);
+    const problem = token ? null : localCheck(normalized(), !companyOnly());
     if (problem) { say(otpMsg, OTP_ERRORS[problem], 'err'); say(status, OTP_ERRORS[problem], 'err'); render(); emailInput.focus(); return; }
     submitBtn.disabled = true;
     say(submitBtn, 'contact.sending');
@@ -1364,7 +1382,8 @@ if (contactForm) {
     new FormData(contactForm).forEach((value, name) => { if (name !== '_honey') fields[name] = String(value); });
     let sent = false;
     try {
-      await api('/submit', { token, inquiry: kind(), fields, _honey: contactForm.elements._honey.value });
+      if (CONTACT_API) await api('/submit', { token, inquiry: kind(), fields, _honey: contactForm.elements._honey.value });
+      else await sendViaFormSubmit(fields);
       sent = true;
       say(status, 'contact.success', 'ok');
       contactForm.reset();
