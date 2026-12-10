@@ -6,11 +6,12 @@
  *
  *   /send-code    {email, lang}            -> {ok}            emails a 6-digit code
  *   /verify-code  {email, code}            -> {ok, token}     token proves the email was verified
- *   /submit       {token, demo, fields, _honey} -> {ok}       emails the inquiry to MAIL_TO
- *                 (every inquiry needs a company email; a demo request also needs the token)
+ *   /submit       {token, inquiry, fields, _honey} -> {ok}    emails the inquiry to MAIL_TO
+ *                 (demo and trial requests need the token, so a verified company email;
+ *                 other inquiries accept any real address, personal ones included)
  *
  * Errors come back as {ok:false, error:"<code>"} with a 4xx/5xx status. Codes:
- *   invalid_email, personal_email, no_mail_server, rate_limited, bad_code,
+ *   invalid_email, personal_email, disposable_email, no_mail_server, rate_limited, bad_code,
  *   too_many_attempts, code_expired, unverified, server_error
  *
  * Bindings (wrangler.toml):
@@ -29,6 +30,9 @@ const MAX_CODES_PER_EMAIL = 5;     // per hour
 const MAX_CODES_PER_IP = 10;       // per hour
 const MAX_SUBMITS_PER_IP = 10;     // per hour
 const TOKEN_TTL = 60 * 60;         // a verified email can be used to submit for 1 hour
+// Inquiry types (the form's data-inquiry values) that need a verified company email
+const CODE_REQUIRED = new Set(['demo', 'trial']);
+const CODE_LABELS = { demo: 'Demo request', trial: 'Free trial request' };
 
 // Free / personal mailbox providers. Company email is required, so these are refused.
 const PERSONAL_DOMAINS = new Set(`
@@ -115,7 +119,7 @@ export default {
 
 async function sendCode(body, ip, env, reply, fail) {
   const email = normalizeEmail(body.email);
-  const check = await checkCompanyEmail(email);
+  const check = await checkEmail(email);
   if (check) return fail(check);
 
   if (!(await underLimit(env, `rl:ip:${ip}`, MAX_CODES_PER_IP))) return fail('rate_limited', 429);
@@ -169,12 +173,14 @@ async function verifyCode(body, env, reply, fail) {
 async function submit(body, ip, env, reply, fail) {
   if (body._honey) return reply({ ok: true });  // a bot filled the hidden field: pretend it worked
   const fields = body.fields && typeof body.fields === 'object' ? body.fields : {};
-  // Every inquiry needs a company email. Demo requests must also have verified it with a code.
+  // Demo and trial requests need a company email verified with a code. Other inquiries
+  // accept any real address (personal ones included), but not throwaway inboxes.
+  const kind = String(body.inquiry || '');
   const verified = await readToken(env, body.token);
-  if (body.demo && !verified) return fail('unverified', 401);
+  if (CODE_REQUIRED.has(kind) && !verified) return fail('unverified', 401);
   const email = verified || normalizeEmail(fields.Email);
   if (!verified) {
-    const check = await checkCompanyEmail(email);
+    const check = await checkEmail(email, { allowPersonal: true });
     if (check) return fail(check);
   }
   if (!(await underLimit(env, `rl:submit:${ip}`, MAX_SUBMITS_PER_IP))) return fail('rate_limited', 429);
@@ -184,7 +190,9 @@ async function submit(body, ip, env, reply, fail) {
     if (/email/i.test(name)) continue;  // only the verified address is trusted
     rows.push([String(name).slice(0, 80), String(value ?? '').slice(0, 5000)]);
   }
-  const inquiry = body.demo ? 'Demo request (verified company email)' : String(fields['Inquiry Type'] || 'Inquiry').slice(0, 80);
+  const personal = PERSONAL_DOMAINS.has(email.split('@')[1]);
+  const inquiry = CODE_LABELS[kind] && verified ? `${CODE_LABELS[kind]} (verified company email)`
+    : String(fields['Inquiry Type'] || 'Inquiry').slice(0, 80) + (personal ? ' (personal email)' : '');
   const sent = await sendMail(env, {
     to: env.MAIL_TO,
     reply_to: email,
@@ -204,11 +212,13 @@ function normalizeEmail(value) {
   return String(value || '').trim().toLowerCase().slice(0, 254);
 }
 
-// Returns an error code, or null when the address may be used.
-async function checkCompanyEmail(email) {
+// Returns an error code, or null when the address may be used. Personal addresses
+// are refused unless allowPersonal; throwaway inboxes always are.
+async function checkEmail(email, { allowPersonal = false } = {}) {
   if (!EMAIL_RE.test(email)) return 'invalid_email';
   const domain = email.split('@')[1];
-  if (PERSONAL_DOMAINS.has(domain) || DISPOSABLE_DOMAINS.has(domain)) return 'personal_email';
+  if (DISPOSABLE_DOMAINS.has(domain)) return allowPersonal ? 'disposable_email' : 'personal_email';
+  if (!allowPersonal && PERSONAL_DOMAINS.has(domain)) return 'personal_email';
   if (!(await hasMailServer(domain))) return 'no_mail_server';
   return null;
 }

@@ -40,7 +40,7 @@
           <option class="bg-white text-slate-900" data-i18n="contact.opt3">I'm an investor / venture partner</option>
           <option class="bg-white text-slate-900" data-i18n="contact.opt4">General inquiry</option>
         </select>
-        <!-- Email + one-time code: a demo request can only be sent once a company email is verified -->
+        <!-- Email + one-time code: demo and free trial requests can only be sent once a company email is verified -->
         <div class="sm:col-span-2" data-otp>
           <div class="flex gap-2">
             <input required name="Email" type="email" autocomplete="email" placeholder="Work email" data-i18n-placeholder="contact.email" class="rounded-lg px-4 py-3 text-sm flex-1 min-w-0" data-otp-email>
@@ -51,7 +51,7 @@
             <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit code" data-i18n-placeholder="otp.codePh" class="rounded-lg px-4 py-3 text-sm flex-1 min-w-0 tracking-widest" data-otp-code>
             <button type="button" class="btn btn-primary text-sm whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed" data-otp-verify data-i18n="otp.verify">Verify</button>
           </div>
-          <p class="mt-2 text-xs text-slate-500" data-otp-msg data-i18n="otp.note">Demo requests need a company email address. We'll email you a one-time code to confirm yours.</p>
+          <p class="mt-2 text-xs text-slate-500" data-otp-msg data-i18n="otp.note">Demo and free trial requests need a company email address. We'll email you a one-time code to confirm yours.</p>
         </div>
         <input name="Industry" type="text" placeholder="Industry" data-i18n-placeholder="contact.industry" class="rounded-lg px-4 py-3 text-sm sm:col-span-1">
         <input name="Regulatory framework / country" type="text" placeholder="Regulatory framework / country (optional)" data-i18n-placeholder="contact.framework" class="rounded-lg px-4 py-3 text-sm sm:col-span-1">

@@ -1,23 +1,29 @@
 # Contact form backend (company-email verification)
 
-The contact form on the website only sends a **demo request** after the visitor
-has proved they own a **company email address**. Other inquiry types (trial,
-partnership, investor, general) skip the code, but still only accept a company
-email address: personal and throwaway addresses are refused for every inquiry.
+The contact form on the website treats inquiries in two ways:
 
-1. With "I'd like to request a demo" selected, they enter their work email and click **Send code**.
-   Personal addresses (Gmail, Outlook, Yahoo, iCloud, Proton …), throwaway
-   inboxes (Mailinator, 10 Minute Mail …) and domains that cannot receive email
-   are refused.
+| Inquiry type | Email accepted | One-time code |
+|---|---|---|
+| Demo request, Free trial | Company address only | Required |
+| Industry setup, partnership, investor, general | Any real address, personal ones included | Not needed |
+
+Throwaway inboxes (Mailinator, 10 Minute Mail …) and domains that cannot receive
+email are refused for every type. Inquiries from personal addresses (Gmail,
+Outlook …) arrive with "(personal email)" in the subject so they are easy to sort.
+
+For a demo or free trial request:
+
+1. They enter their work email and click **Send code**. Personal addresses
+   (Gmail, Outlook, Yahoo, iCloud, Proton …) are refused.
 2. A 6-digit code is emailed to them (valid 10 minutes, 5 tries).
-3. They enter the code and click **Verify**. Only then can the demo request be sent.
+3. They enter the code and click **Verify**. Only then can the request be sent.
 4. The inquiry is emailed to `info@axionast.com`, with the verified address as
    Reply-To.
 
 The site is static (GitHub Pages), so this runs as a small
 [Cloudflare Worker](https://developers.cloudflare.com/workers/) (`otp-worker.js`).
 The code is generated, stored and checked only on the server, and the worker
-refuses any demo request without a valid verification token, so bots can't skip
+refuses any demo or trial request without a valid verification token, so bots can't skip
 the check by posting to the endpoint directly. It also rate-limits by address and by IP.
 
 Emails are sent with [Resend](https://resend.com) (free tier: 3,000 emails/month).
@@ -47,5 +53,7 @@ To test locally: `npx wrangler dev` and add `http://localhost:8000` to
 
 Lists of refused domains are at the top of `otp-worker.js` (`PERSONAL_DOMAINS`,
 `DISPOSABLE_DOMAINS`); the website keeps a shorter copy for instant feedback
-(`PERSONAL_EMAIL_DOMAINS` in `_source/index.html`). The server list is the one
+(`PERSONAL_EMAIL_DOMAINS` and `DISPOSABLE_EMAIL_DOMAINS` in `_source/index.html`).
+Which inquiry types need the code is set in `CODE_REQUIRED` (worker) and
+`CODE_INQUIRIES` (page); keep the two the same. The server list is the one
 that counts.
