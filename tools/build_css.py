@@ -46,7 +46,7 @@ PALETTE = {
     "amber-50": "#fffbeb", "amber-200": "#fde68a", "amber-300": "#fcd34d", "amber-400": "#fbbf24",
     "amber-700": "#b45309",
     "emerald-50": "#ecfdf5", "emerald-200": "#a7f3d0", "emerald-300": "#6ee7b7",
-    "emerald-400": "#34d399", "emerald-500": "#10b981", "emerald-700": "#047857",
+    "emerald-400": "#34d399", "emerald-500": "#10b981", "emerald-600": "#059669", "emerald-700": "#047857",
     "red-50": "#fef2f2", "red-100": "#fee2e2", "red-200": "#fecaca", "red-300": "#fca5a5",
     "red-400": "#f87171", "red-500": "#ef4444", "red-700": "#b91c1c",
 }
@@ -115,7 +115,7 @@ SIMPLE = {
     "antialiased": "-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale",
     "scroll-smooth": "scroll-behavior:smooth",
     "tracking-tight": "letter-spacing:-0.025em", "tracking-tighter": "letter-spacing:-0.05em",
-    "tracking-wide": "letter-spacing:0.025em",
+    "tracking-wide": "letter-spacing:0.025em", "tracking-widest": "letter-spacing:0.1em",
     "outline-none": "outline-style:none",
     "aspect-auto": "aspect-ratio:auto", "aspect-square": "aspect-ratio:1/1", "aspect-video": "aspect-ratio:16/9",
     "w-auto": "width:auto", "h-auto": "height:auto", "w-full": "width:100%", "h-full": "height:100%",
