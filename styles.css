@@ -95,6 +95,7 @@ summary{display:list-item}
 .bg-white\/5{background-color:rgb(255 255 255 / 0.05)}
 .bg-white\/\[0\.03\]{background-color:rgb(255 255 255 / 0.03)}
 .block{display:block}
+.blur{filter:blur(8px)}
 .blur-3xl{filter:blur(64px)}
 .blur-\[110px\]{filter:blur(110px)}
 .blur-\[120px\]{filter:blur(120px)}

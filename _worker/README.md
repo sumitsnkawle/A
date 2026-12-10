@@ -2,7 +2,8 @@
 
 The contact form on the website only sends a **demo request** after the visitor
 has proved they own a **company email address**. Other inquiry types (trial,
-partnership, investor, general) are sent without this check.
+partnership, investor, general) skip the code, but still only accept a company
+email address: personal and throwaway addresses are refused for every inquiry.
 
 1. With "I'd like to request a demo" selected, they enter their work email and click **Send code**.
    Personal addresses (Gmail, Outlook, Yahoo, iCloud, Proton …), throwaway

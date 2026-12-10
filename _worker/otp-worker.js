@@ -7,7 +7,7 @@
  *   /send-code    {email, lang}            -> {ok}            emails a 6-digit code
  *   /verify-code  {email, code}            -> {ok, token}     token proves the email was verified
  *   /submit       {token, demo, fields, _honey} -> {ok}       emails the inquiry to MAIL_TO
- *                 (a demo request needs the token; other inquiries are accepted without it)
+ *                 (every inquiry needs a company email; a demo request also needs the token)
  *
  * Errors come back as {ok:false, error:"<code>"} with a 4xx/5xx status. Codes:
  *   invalid_email, personal_email, no_mail_server, rate_limited, bad_code,
@@ -169,11 +169,14 @@ async function verifyCode(body, env, reply, fail) {
 async function submit(body, ip, env, reply, fail) {
   if (body._honey) return reply({ ok: true });  // a bot filled the hidden field: pretend it worked
   const fields = body.fields && typeof body.fields === 'object' ? body.fields : {};
-  // Demo requests need a verified company email; other inquiries only a well-formed one.
+  // Every inquiry needs a company email. Demo requests must also have verified it with a code.
   const verified = await readToken(env, body.token);
   if (body.demo && !verified) return fail('unverified', 401);
   const email = verified || normalizeEmail(fields.Email);
-  if (!EMAIL_RE.test(email)) return fail('invalid_email');
+  if (!verified) {
+    const check = await checkCompanyEmail(email);
+    if (check) return fail(check);
+  }
   if (!(await underLimit(env, `rl:submit:${ip}`, MAX_SUBMITS_PER_IP))) return fail('rate_limited', 429);
 
   const rows = [[verified ? 'Email (verified)' : 'Email (not verified)', email]];
