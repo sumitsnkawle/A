@@ -122,7 +122,9 @@ def structured_data(dicts, lang, title, desc, founder=True, path=""):
         {"@type": "Organization", "@id": org, "name": "Axion Consultancy Services", "url": f"{SITE}/",
          "logo": f"{SITE}/AxionLogo.png", "email": "info@axionast.com",
          "address": {"@type": "PostalAddress", "addressCountry": "AE"},
-         "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "info@axionast.com"}},
+         "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "info@axionast.com"},
+         # Profiles of the company elsewhere: helps search engines tie the brand name to this site
+         "sameAs": ["https://www.linkedin.com/company/axion-services/"]},
     ]
     page = {"@type": "WebPage", "@id": f"{page_url}#webpage", "url": page_url, "name": title, "description": desc,
             "inLanguage": lang, "isPartOf": {"@id": site}, "about": {"@id": app}}
