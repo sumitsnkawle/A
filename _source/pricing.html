@@ -1,5 +1,5 @@
 <!-- Content of the "Pricing" page (its <main>). tools/build_pages.py wraps it in the site header, footer and scripts.
-     No prices are published for now: every plan and add-on is quoted by the sales team ("Talk to sales" / "On request"). -->
+     No prices are published for now: every plan and add-on is quoted by the sales team (one note above the plans; add-ons show "On request"). -->
 <!-- Page header -->
 <section class="dark relative overflow-hidden pt-28 pb-14 lg:pt-36 lg:pb-20">
   <div class="absolute inset-0 bg-grid-dark pointer-events-none [mask-image:radial-gradient(80%_70%_at_50%_0%,#000_40%,transparent_100%)]"></div>
@@ -28,31 +28,26 @@
         <a href="contact/?inquiry=trial#contact" class="btn btn-secondary !px-5 !text-sm" data-i18n="price.salesCta">Contact Sales</a>
       </div>
     </div>
-    <p class="text-center text-sm font-semibold text-[var(--brand)]" data-i18n="price.save2">Pay annually and get 2 months free</p>
+    <p class="text-center text-sm text-[var(--body)] max-w-2xl mx-auto leading-relaxed" data-i18n="price.note">Every plan is priced for your scan volume and team size. Contact sales and we'll send your quote within one business day. Prices exclude 5% VAT.</p>
+    <p class="mt-2 text-center text-sm font-semibold text-[var(--brand)]" data-i18n="price.save2">Pay annually and get 2 months free</p>
     <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
       <div class="card relative p-6 sm:p-7 flex flex-col fade-up" data-fade>
         <h3 class="font-display text-xl font-bold text-[var(--ink)]" data-i18n="price.starterN">Starter</h3>
         <p class="mt-1.5 text-sm text-[var(--body)] leading-relaxed min-h-[2.75rem]" data-i18n="price.starterD">For small brands and teams getting started.</p>
-        <div class="mt-5 pb-5 border-b border-[var(--line)] min-h-[6.5rem]">
-          <div class="font-display text-3xl font-extrabold text-[var(--ink)]" data-i18n="price.talk">Talk to sales</div>
-          <div class="text-xs text-[var(--muted)] mt-2" data-i18n="price.quoteNote">Quoted for your scan volume and team</div>
-        </div>
+        <div class="mt-5 border-b border-[var(--line)]"></div>
         <ul class="mt-5 space-y-3 text-sm text-[var(--ink)]">
           <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.scans100">100 scans per month</span></li>
           <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.u3">3 users</span></li>
           <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.ws1">1 workspace</span></li>
           <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.allCore">Full compliance workflow</span></li>
         </ul>
-        <div class="mt-auto pt-8 space-y-2.5"><a href="contact/?inquiry=trial#contact" class="btn btn-secondary w-full !px-4 !text-sm" data-i18n="price.trialCta">Start 7-Day Free Trial</a><a href="contact/?inquiry=trial#contact" class="block text-center text-sm font-semibold text-[var(--brand)] py-1.5" data-i18n="price.salesCta">Contact Sales</a></div>
+        <div class="mt-auto pt-8"><a href="contact/?inquiry=trial#contact" class="btn btn-secondary w-full !px-4 !text-sm" data-i18n="price.trialCta">Start 7-Day Free Trial</a></div>
       </div>
       <div class="card border-2 border-[var(--brand)]! shadow-[0_30px_60px_-35px_rgba(23,100,209,.55)] relative p-6 sm:p-7 flex flex-col fade-up" data-fade>
         <span class="absolute -top-3 start-6 text-[11px] font-semibold kicker uppercase px-3 py-1 rounded-full bg-[var(--brand)] text-white" data-i18n="price.popular">Most popular</span>
         <h3 class="font-display text-xl font-bold text-[var(--ink)]" data-i18n="price.plusN">Plus</h3>
         <p class="mt-1.5 text-sm text-[var(--body)] leading-relaxed min-h-[2.75rem]" data-i18n="price.plusD">For growing businesses with a steady flow of claims.</p>
-        <div class="mt-5 pb-5 border-b border-[var(--line)] min-h-[6.5rem]">
-          <div class="font-display text-3xl font-extrabold text-[var(--ink)]" data-i18n="price.talk">Talk to sales</div>
-          <div class="text-xs text-[var(--muted)] mt-2" data-i18n="price.quoteNote">Quoted for your scan volume and team</div>
-        </div>
+        <div class="mt-5 border-b border-[var(--line)]"></div>
         <ul class="mt-5 space-y-3 text-sm text-[var(--ink)]">
           <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.scans200">200 scans per month</span></li>
           <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.rollover">30-day unused scan rollover</span></li>
@@ -60,15 +55,12 @@
           <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.ws1">1 workspace</span></li>
           <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.allCore">Full compliance workflow</span></li>
         </ul>
-        <div class="mt-auto pt-8 space-y-2.5"><a href="contact/?inquiry=trial#contact" class="btn btn-primary w-full !px-4 !text-sm" data-i18n="price.trialCta">Start 7-Day Free Trial</a><a href="contact/?inquiry=trial#contact" class="block text-center text-sm font-semibold text-[var(--brand)] py-1.5" data-i18n="price.salesCta">Contact Sales</a></div>
+        <div class="mt-auto pt-8"><a href="contact/?inquiry=trial#contact" class="btn btn-primary w-full !px-4 !text-sm" data-i18n="price.trialCta">Start 7-Day Free Trial</a></div>
       </div>
       <div class="card relative p-6 sm:p-7 flex flex-col fade-up" data-fade>
         <h3 class="font-display text-xl font-bold text-[var(--ink)]" data-i18n="price.proN">Pro</h3>
         <p class="mt-1.5 text-sm text-[var(--body)] leading-relaxed min-h-[2.75rem]" data-i18n="price.proD">For high-volume teams across several product lines.</p>
-        <div class="mt-5 pb-5 border-b border-[var(--line)] min-h-[6.5rem]">
-          <div class="font-display text-3xl font-extrabold text-[var(--ink)]" data-i18n="price.talk">Talk to sales</div>
-          <div class="text-xs text-[var(--muted)] mt-2" data-i18n="price.quoteNote">Quoted for your scan volume and team</div>
-        </div>
+        <div class="mt-5 border-b border-[var(--line)]"></div>
         <ul class="mt-5 space-y-3 text-sm text-[var(--ink)]">
           <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.scans500">500 scans per month</span></li>
           <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.rollover">30-day unused scan rollover</span></li>
@@ -76,25 +68,21 @@
           <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.ws1">1 workspace</span></li>
           <li class="flex gap-3"><svg class="w-5 h-5 text-[var(--brand)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.allCore">Full compliance workflow</span></li>
         </ul>
-        <div class="mt-auto pt-8 space-y-2.5"><a href="contact/?inquiry=trial#contact" class="btn btn-secondary w-full !px-4 !text-sm" data-i18n="price.trialCta">Start 7-Day Free Trial</a><a href="contact/?inquiry=trial#contact" class="block text-center text-sm font-semibold text-[var(--brand)] py-1.5" data-i18n="price.salesCta">Contact Sales</a></div>
+        <div class="mt-auto pt-8"><a href="contact/?inquiry=trial#contact" class="btn btn-secondary w-full !px-4 !text-sm" data-i18n="price.trialCta">Start 7-Day Free Trial</a></div>
       </div>
       <div class="rounded-2xl bg-[var(--navy-900)] relative p-6 sm:p-7 flex flex-col fade-up" data-fade>
         <h3 class="font-display text-xl font-bold text-white" data-i18n="price.entN">Enterprise</h3>
         <p class="mt-1.5 text-sm text-[#a9b8cc] leading-relaxed min-h-[2.75rem]" data-i18n="price.entD">For groups that need their own installation, integrations or a custom setup.</p>
-        <div class="mt-5 pb-5 border-b border-white/10 min-h-[6.5rem]">
-          <div class="font-display text-3xl font-extrabold text-white" data-i18n="price.entPrice">Let's talk</div>
-          <div class="text-xs text-[#a9b8cc] mt-2" data-i18n="price.entNote">Pricing agreed with our team</div>
-        </div>
+        <div class="mt-5 border-b border-white/10"></div>
         <ul class="mt-5 space-y-3 text-sm text-white">
           <li class="flex gap-3"><svg class="w-5 h-5 text-[#5aa2ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.entF1">Standalone or private-cloud installation</span></li>
           <li class="flex gap-3"><svg class="w-5 h-5 text-[#5aa2ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.entF2">Multiple workspaces and business units</span></li>
           <li class="flex gap-3"><svg class="w-5 h-5 text-[#5aa2ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.entF3">Custom configuration and integrations</span></li>
           <li class="flex gap-3"><svg class="w-5 h-5 text-[#5aa2ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="price.entF4">Implementation, onboarding and training</span></li>
         </ul>
-        <div class="mt-auto pt-8"><a href="contact/?inquiry=trial#contact" class="btn btn-white w-full !px-4 !text-sm" data-i18n="price.ctaSales">Contact sales</a></div>
+        <div class="mt-auto pt-8"><a href="contact/?inquiry=trial#contact" class="btn btn-white w-full !px-4 !text-sm" data-i18n="price.getQuote">Get a quote</a></div>
       </div>
     </div>
-    <p class="mt-6 text-center text-xs text-[var(--muted)]" data-i18n="price.note">Tell us your scan volume and team size, and we'll send you a quote. Prices exclude 5% VAT.</p>
   </div>
 </section>
 
