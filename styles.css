@@ -220,6 +220,7 @@ summary{display:list-item}
 .left-\[42\%\]{left:42%}
 .list-none{list-style-type:none}
 .max-h-72{max-height:18rem}
+.max-w-2xl{max-width:42rem}
 .max-w-3xl{max-width:48rem}
 .max-w-4xl{max-width:56rem}
 .max-w-\[300px\]{max-width:300px}
@@ -238,7 +239,6 @@ summary{display:list-item}
 .min-h-\[100vh\]{min-height:100vh}
 .min-h-\[2\.75rem\]{min-height:2.75rem}
 .min-h-\[240px\]{min-height:240px}
-.min-h-\[6\.5rem\]{min-height:6.5rem}
 .min-w-0{min-width:0}
 .ml-2{margin-left:0.5rem}
 .ml-3{margin-left:0.75rem}
@@ -279,7 +279,6 @@ summary{display:list-item}
 .p-8{padding:2rem}
 .pb-14{padding-bottom:3.5rem}
 .pb-2{padding-bottom:0.5rem}
-.pb-5{padding-bottom:1.25rem}
 .pe-4{padding-inline-end:1rem}
 .pointer-events-none{pointer-events:none}
 .ps-4{padding-inline-start:1rem}
