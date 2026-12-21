@@ -146,8 +146,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="/styles.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
 <style>
   :root{
@@ -310,6 +310,120 @@
   [dir="rtl"] .rtl-row{flex-direction:row-reverse;}
   [dir="rtl"] .rtl-flip{transform:scaleX(-1);}
   [dir="rtl"] .ltr-diagram{direction:ltr; text-align:left;}
+
+  /* ================= 2026 UI refresh =================
+     Visual layer only: same pages, sections and content. Modern CSS used here
+     (view transitions, @property, scroll-driven animation, color-mix, text-wrap)
+     degrades gracefully in browsers without it. */
+  @view-transition{navigation:auto;}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;}
+  @property --angle{syntax:'<angle>'; initial-value:0deg; inherits:false;}
+  :root{
+    --radius:16px;
+    --grad-brand:linear-gradient(135deg,#2a78ea 0%,#1764d1 45%,#1150b0 100%);
+    --grad-text:linear-gradient(100deg,#8cc1ff 0%,#5aa2ff 28%,#3fd3c3 58%,#8cc1ff 100%);
+    --shadow-xs:0 1px 2px rgba(15,27,45,.05);
+    --shadow-sm:0 1px 2px rgba(15,27,45,.04),0 4px 12px -6px rgba(15,27,45,.08);
+    --shadow-lg:0 1px 2px rgba(15,27,45,.04),0 16px 36px -14px rgba(15,27,45,.20),0 36px 70px -40px rgba(23,100,209,.35);
+  }
+  html{-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; text-rendering:optimizeLegibility;}
+  h1,h2,h3,.h2{text-wrap:balance;}
+  p,.lead,li{text-wrap:pretty;}
+  .h2{letter-spacing:-.028em;}
+  h1{letter-spacing:-.03em;}
+
+  /* Scroll progress bar (scroll-driven animation; ignored where unsupported) */
+  @supports (animation-timeline:scroll()){
+    body::before{content:""; position:fixed; inset:0 0 auto 0; height:3px; z-index:60; pointer-events:none;
+      background:linear-gradient(90deg,#5aa2ff,#3fd3c3,#ec4899); transform-origin:0 50%; transform:scaleX(0);
+      animation:scrollProgress linear both; animation-timeline:scroll(root);}
+    [dir="rtl"] body::before{transform-origin:100% 50%;}
+    @keyframes scrollProgress{to{transform:scaleX(1);}}
+  }
+
+  /* Header: frosted glass */
+  .nav-blue{background:rgba(9,22,42,.78); backdrop-filter:blur(18px) saturate(170%); -webkit-backdrop-filter:blur(18px) saturate(170%);}
+  .nav-link{transition:color .2s, opacity .2s;}
+  #lang-panel{border-radius:12px; box-shadow:var(--shadow-lg);}
+
+  /* Section labels become soft pills that adapt to their text colour */
+  .eyebrow{padding:.38rem .85rem .38rem .7rem; border-radius:999px; font-size:.7rem; letter-spacing:.12em;
+    background:color-mix(in srgb,currentColor 8%,transparent); border:1px solid color-mix(in srgb,currentColor 20%,transparent);}
+  .eyebrow::before{width:.42rem; height:.42rem; border-radius:999px; box-shadow:0 0 0 3px color-mix(in srgb,currentColor 18%,transparent);}
+
+  /* Buttons: gradient, depth and a light sweep */
+  .btn{border-radius:12px; position:relative; overflow:hidden; isolation:isolate;
+    transition:transform .2s cubic-bezier(.2,.8,.2,1), background-color .2s, border-color .2s, color .2s, box-shadow .25s;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn:active{transform:translateY(0) scale(.98);}
+  .btn-primary{background:var(--grad-brand); box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(7,33,77,.25),0 10px 24px -10px rgba(23,100,209,.8);}
+  .btn-primary:hover{background:var(--grad-brand); box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 4px rgba(7,33,77,.2),0 16px 32px -12px rgba(23,100,209,.9);}
+  .btn-primary::after{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%); transform:translateX(-110%); transition:transform .7s ease;}
+  .btn-primary:hover::after{transform:translateX(110%);}
+  .btn-ghost,.btn-secondary{box-shadow:var(--shadow-xs);}
+  .btn-ghost:hover,.btn-secondary:hover{box-shadow:var(--shadow-sm);}
+  .btn-outline-light{background:rgba(255,255,255,.04); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);}
+  .btn-white{box-shadow:0 1px 2px rgba(2,8,23,.15),0 10px 24px -12px rgba(2,8,23,.45);}
+
+  /* Cards: softer radius, layered shadows, cursor spotlight on hover */
+  .card{border-radius:var(--radius); border-color:#e4e9f1;}
+  .card:not([class*="shadow-"]){box-shadow:var(--shadow-sm);}
+  .card-hover:not([class*="absolute"]){position:relative;}
+  .card-hover{transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .35s;}
+  .card-hover::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s;
+    background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(23,100,209,.09),transparent 45%);}
+  .card-hover:hover{transform:translateY(-4px); border-color:#c6d6ee; box-shadow:var(--shadow-lg);}
+  .card-hover:hover::after{opacity:1;}
+  .ico,.icon-badge{border-radius:.85rem; box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 10px -6px rgba(15,27,45,.25);}
+
+  /* Light sections: faint dot texture */
+  .bg-soft{background:radial-gradient(rgba(15,27,45,.055) 1px,transparent 1.2px) 0 0/22px 22px, var(--bg2);}
+
+  /* Dark headers: deep mesh gradient with slowly drifting glows */
+  .dark{background:
+    radial-gradient(1100px 560px at 88% -12%,rgba(23,100,209,.38),transparent 62%),
+    radial-gradient(800px 480px at -8% 108%,rgba(20,184,166,.16),transparent 60%),
+    linear-gradient(180deg,#081830 0%,#0b1d36 100%);}
+  .dark > div[class*="blur-"]{animation:drift 22s ease-in-out infinite alternate;}
+  .dark > div[class*="blur-"]:nth-child(odd){animation-duration:28s; animation-direction:alternate-reverse;}
+  @keyframes drift{0%{translate:0 0;}50%{translate:40px -30px;}100%{translate:-30px 25px;}}
+
+  /* Hero headline accent: animated gradient text */
+  .text-gradient{background:var(--grad-text); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; animation:textShine 9s linear infinite;}
+  @keyframes textShine{to{background-position:200% center;}}
+  .dot-pulse{position:relative;}
+  .dot-pulse::after{content:""; position:absolute; inset:0; border-radius:inherit; background:inherit; animation:dotPing 2s cubic-bezier(0,0,.2,1) infinite;}
+  @keyframes dotPing{75%,100%{transform:scale(2.6); opacity:0;}}
+
+  /* Hero product video: rotating gradient frame */
+  .glow-frame{position:relative; border-radius:20px; padding:1.5px;
+    background:conic-gradient(from var(--angle),rgba(90,162,255,.12) 0deg,rgba(90,162,255,.95) 70deg,rgba(63,211,195,.85) 140deg,rgba(236,72,153,.5) 200deg,rgba(90,162,255,.12) 260deg);
+    box-shadow:0 0 90px -25px rgba(90,162,255,.55),0 40px 80px -40px rgba(2,8,23,.8); animation:spinAngle 7s linear infinite;}
+  .glow-frame > .mock{border:0; border-radius:18.5px; box-shadow:none;}
+  @keyframes spinAngle{to{--angle:360deg;}}
+  .mock{border-radius:16px;}
+
+  /* Call-to-action band: brand mesh gradient */
+  .cta-mesh{background:
+    radial-gradient(620px 320px at 12% -10%,rgba(140,193,255,.55),transparent 60%),
+    radial-gradient(520px 320px at 95% 110%,rgba(63,211,195,.38),transparent 60%),
+    linear-gradient(135deg,#1c6be0 0%,#1254b3 55%,#0d3a82 100%);
+    box-shadow:0 40px 80px -40px rgba(23,100,209,.65);}
+
+  /* Forms */
+  input,textarea,select{border-radius:12px; transition:border-color .2s, box-shadow .2s, background-color .2s;}
+  input:focus,textarea:focus,select:focus{box-shadow:0 0 0 4px rgba(23,100,209,.14);}
+
+  /* Scroll reveal adds a short blur-in (animated by GSAP) */
+  .fade-up{filter:blur(6px);}
+
+  @media (prefers-reduced-motion:reduce){
+    .dark > div[class*="blur-"],.text-gradient,.glow-frame,.dot-pulse::after{animation:none;}
+    .btn-primary::after{display:none;}
+    .card-hover:hover,.btn:hover{transform:none;}
+    @view-transition{navigation:none;}
+  }
 </style>
 </head>
 <body class="bg-[var(--bg)] antialiased">
@@ -381,10 +495,10 @@
   <div class="relative wrap grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
     <div class="lg:col-span-6">
       <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold text-[#9cc5ff] kicker mb-7">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#5aa2ff]"></span> <span data-i18n="hero.badge">食品・サプリメント・化粧品のためのAI表示コンプライアンス</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-[#5aa2ff] dot-pulse"></span> <span data-i18n="hero.badge">食品・サプリメント・化粧品のためのAI表示コンプライアンス</span>
       </div>
       <h1 class="font-display text-[2.4rem] sm:text-5xl lg:text-[3.6rem] font-extrabold leading-[1.08] text-white tracking-tight">
-        <span data-i18n="hero.title1">すべての製品表示をチェック</span> <span class="text-[#5aa2ff]" data-i18n="hero.titleGrad">お客様に届く前に</span>
+        <span data-i18n="hero.title1">すべての製品表示をチェック</span> <span class="text-[#5aa2ff] text-gradient" data-i18n="hero.titleGrad">お客様に届く前に</span>
       </h1>
       <p class="mt-6 text-lg text-[#a9b8cc] max-w-xl leading-relaxed" data-i18n="hero.desc">Axion Regulus は、ラベル、パッケージ、商品ページ、広告に記載された表示を、適用される食品・サプリメント・化粧品の規制に照らしてチェックし、すべての指摘に明確な理由と修正案を示します。</p>
       <div class="mt-9 flex flex-wrap gap-3">
@@ -408,10 +522,10 @@
 
     <!-- Hero visual: product demo video -->
     <div class="lg:col-span-6">
-      <div class="mock">
+      <div class="glow-frame"><div class="mock">
         <div class="mock-bar"><i></i><i></i><i></i><span class="ml-3 text-[11px] text-slate-400">Axion Regulus</span></div>
         <video class="hero-video" src="/hero-demo.mp4" poster="/hero-demo.jpg" autoplay muted loop playsinline controls preload="metadata" width="1280" height="720" aria-label="Axion Regulus demo: a cosmetics team checks the claims on a new product's packaging and ads before launch"></video>
-      </div>
+      </div></div>
     </div>
   </div>
 </section>
@@ -632,7 +746,7 @@
 <!-- Call to action -->
 <section class="py-16 lg:py-20">
   <div class="wrap">
-    <div class="relative overflow-hidden rounded-3xl bg-[var(--brand)] px-6 py-12 sm:px-12 text-center fade-up" data-fade>
+    <div class="relative overflow-hidden rounded-3xl bg-[var(--brand)] cta-mesh px-6 py-12 sm:px-12 text-center fade-up" data-fade>
       <div class="absolute inset-0 bg-grid-dark opacity-60 pointer-events-none"></div>
       <div class="relative max-w-3xl mx-auto">
         <h2 class="font-display text-3xl lg:text-[2.4rem] font-bold text-white tracking-tight leading-tight" data-i18n="cta.title">貴社のコンプライアンス課題をお持ちください。</h2>
@@ -1428,13 +1542,22 @@ if (contactForm) {
   render();
 }
 
+// Card spotlight: the hover glow follows the pointer
+document.addEventListener('pointermove', (e) => {
+  const c = e.target.closest && e.target.closest('.card-hover');
+  if (!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}, { passive: true });
+
 // GSAP fade-up + counters
 window.addEventListener('load', () => {
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     gsap.utils.toArray('[data-fade]').forEach((el) => {
       gsap.to(el, {
-        opacity: 1, y: 0, duration: 0.8, ease: 'power2.out',
+        opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, ease: 'power2.out',
         scrollTrigger: { trigger: el, start: 'top 88%' }
       });
     });
@@ -1450,7 +1573,7 @@ window.addEventListener('load', () => {
       });
     });
   } else {
-    document.querySelectorAll('[data-fade]').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
+    document.querySelectorAll('[data-fade]').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; el.style.filter = 'none'; });
   }
 });
 
